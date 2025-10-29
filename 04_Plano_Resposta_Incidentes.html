@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Resposta a Incidentes de Segurança</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .document {
+            background: white;
+            padding: 50px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #dc2626;
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #dc2626;
+            margin-top: 35px;
+            border-left: 5px solid #dc2626;
+            padding-left: 15px;
+        }
+        .alerta-critico {
+            background: #fef2f2;
+            padding: 25px;
+            border: 3px solid #dc2626;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .timeline {
+            background: #f8fafc;
+            padding: 25px;
+            border-left: 5px solid #3b82f6;
+            margin: 20px 0;
+        }
+        .hora {
+            background: #eff6ff;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #3b82f6;
+            border-radius: 5px;
+        }
+        .hora h4 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background: #dc2626;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .campo-editar {
+            background: #fef3c7;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #92400e;
+        }
+        .checklist {
+            background: #f0fdf4;
+            padding: 20px;
+            border-left: 5px solid #10b981;
+            margin: 15px 0;
+        }
+        .contato {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        @media print {
+            body { background: white; margin: 0; }
+            .document { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <h1>🚨 PLANO DE RESPOSTA A INCIDENTES DE SEGURANÇA DA INFORMAÇÃO</h1>
+
+        <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 30px 0;">
+            <p><strong>CONDOMÍNIO:</strong> <span class="campo-editar">[NOME DO CONDOMÍNIO]</span></p>
+            <p><strong>RESPONSÁVEL (DPO):</strong> <span class="campo-editar">[Nome]</span></p>
+            <p><strong>CONTATO DPO:</strong> <span class="campo-editar">[dpo@condominio.com.br]</span> | <span class="campo-editar">[(XX) XXXXX-XXXX]</span></p>
+            <p><strong>VIGÊNCIA:</strong> <span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+
+        <div class="alerta-critico">
+            <h3 style="margin-top: 0; color: #991b1b;">⚠️ ATENÇÃO: OBRIGAÇÃO LEGAL</h3>
+            <p><strong>Art. 48 da LGPD:</strong> O controlador deve comunicar à ANPD e ao titular a ocorrência de
+            incidente de segurança que possa acarretar <strong>risco ou dano relevante</strong> aos titulares.</p>
+            <p><strong>Prazo:</strong> Em <strong>prazo razoável</strong> (jurisprudência indica até <strong>2 dias úteis / 72 horas</strong>)</p>
+            <p><strong>Multa por não notificar:</strong> Até 2% do faturamento (limite R$ 50 milhões) + outras sanções</p>
+        </div>
+
+        <h2>1. O QUE É INCIDENTE DE SEGURANÇA?</h2>
+        <p>Qualquer evento que comprometa:</p>
+        <ul>
+            <li><strong>Confidencialidade:</strong> Acesso não autorizado a dados</li>
+            <li><strong>Integridade:</strong> Alteração ou destruição não autorizada</li>
+            <li><strong>Disponibilidade:</strong> Perda de acesso a dados importantes</li>
+        </ul>
+
+        <h3>Exemplos de Incidentes em Condomínios:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Gravidade</th>
+                    <th>Tipo de Incidente</th>
+                    <th>Notificar ANPD?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: #fef2f2;">
+                    <td><strong>🔴 CRÍTICA</strong></td>
+                    <td>
+                        • Vídeo vazado na internet<br>
+                        • Invasão hacker no sistema<br>
+                        • Roubo de DVR/HD com gravações<br>
+                        • Funcionário compartilhou vários vídeos publicamente
+                    </td>
+                    <td><strong>SIM</strong></td>
+                </tr>
+                <tr style="background: #fffbeb;">
+                    <td><strong>🟡 MÉDIA</strong></td>
+                    <td>
+                        • Acesso não autorizado pontual<br>
+                        • 1 vídeo compartilhado indevidamente<br>
+                        • Perda de backup
+                    </td>
+                    <td><strong>DEPENDE</strong><br>(avaliar impacto)</td>
+                </tr>
+                <tr style="background: #f0fdf4;">
+                    <td><strong>🟢 BAIXA</strong></td>
+                    <td>
+                        • Senha compartilhada por engano (sem acesso efetivo)<br>
+                        • Falha técnica sem exposição de dados
+                    </td>
+                    <td><strong>NÃO</strong><br>(mas documentar)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2. ⏱️ LINHA DO TEMPO DE RESPOSTA</h2>
+
+        <div class="timeline">
+            <h3 style="margin-top: 0;">📅 CRONOGRAMA DE AÇÕES</h3>
+
+            <div class="hora">
+                <h4>🕐 HORA 0: DETECÇÃO</h4>
+                <p><strong>Como descobrir:</strong></p>
+                <ul>
+                    <li>Morador reclama de vídeo circulando</li>
+                    <li>Funcionário relata acesso suspeito</li>
+                    <li>Sistema apresenta comportamento anormal</li>
+                    <li>Equipamento roubado/perdido</li>
+                </ul>
+                <p><strong>Ação imediata:</strong></p>
+                <ul>
+                    <li>✅ Registrar: data, hora, quem descobriu</li>
+                    <li>✅ NÃO DELETAR evidências</li>
+                    <li>✅ Acionar DPO e síndico IMEDIATAMENTE</li>
+                </ul>
+            </div>
+
+            <div class="hora">
+                <h4>🕐 ATÉ 1 HORA: CONTENÇÃO</h4>
+                <p><strong>Objetivo:</strong> Parar o vazamento/acesso</p>
+                <div class="checklist">
+                    <h4 style="margin-top: 0;">✅ Checklist de Contenção:</h4>
+                    <ul>
+                        <li>⬜ Bloquear acesso ao sistema (trocar TODAS as senhas)</li>
+                        <li>⬜ Isolar equipamento comprometido</li>
+                        <li>⬜ Se vídeo online: solicitar remoção imediata (WhatsApp, redes sociais)</li>
+                        <li>⬜ Desconectar sistema da internet (se invasão)</li>
+                        <li>⬜ Reunir equipe de resposta (DPO + síndico + empresa de segurança)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="hora">
+                <h4>🕐 ATÉ 6 HORAS: AVALIAÇÃO DE IMPACTO</h4>
+                <p><strong>Perguntas para responder:</strong></p>
+                <ol>
+                    <li><strong>O QUE vazou?</strong>
+                        <ul>
+                            <li>Vídeos? De quais câmeras?</li>
+                            <li>Período? (1 dia, 1 semana, 1 mês?)</li>
+                            <li>Outros dados? (cadastro, documentos?)</li>
+                        </ul>
+                    </li>
+                    <li><strong>QUANTAS pessoas afetadas?</strong>
+                        <ul>
+                            <li>1 pessoa? 10? Todos moradores?</li>
+                            <li>Identificar nominalmente se possível</li>
+                        </ul>
+                    </li>
+                    <li><strong>COMO vazou?</strong>
+                        <ul>
+                            <li>Funcionário compartilhou?</li>
+                            <li>Invasão hacker?</li>
+                            <li>Roubo físico?</li>
+                            <li>Falha técnica?</li>
+                        </ul>
+                    </li>
+                    <li><strong>HÁ RISCO aos titulares?</strong>
+                        <ul>
+                            <li>Risco de constrangimento?</li>
+                            <li>Risco de discriminação?</li>
+                            <li>Danos morais?</li>
+                            <li>Uso indevido dos dados?</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="hora">
+                <h4>🕐 ATÉ 24 HORAS: DECISÃO SOBRE NOTIFICAÇÃO</h4>
+                <p><strong>❓ DEVO NOTIFICAR A ANPD?</strong></p>
+                <div style="background: #fef2f2; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                    <p><strong>Notifique SE:</strong></p>
+                    <ul>
+                        <li>✅ Há risco ou dano relevante aos moradores</li>
+                        <li>✅ Dados foram expostos publicamente</li>
+                        <li>✅ Grande número de pessoas afetadas</li>
+                        <li>✅ Dados sensíveis vazados</li>
+                        <li>✅ Impossível reverter situação</li>
+                    </ul>
+                </div>
+                <div style="background: #f0fdf4; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                    <p><strong>NÃO precisa notificar SE:</strong></p>
+                    <ul>
+                        <li>✅ Incidente foi contido antes de causar dano</li>
+                        <li>✅ Não houve acesso efetivo aos dados</li>
+                        <li>✅ Dados estavam criptografados/protegidos</li>
+                        <li>✅ Risco mínimo aos titulares</li>
+                    </ul>
+                </div>
+                <p><strong>❗ NA DÚVIDA: NOTIFIQUE!</strong> É melhor notificar sem necessidade do que omitir e ser multado.</p>
+            </div>
+
+            <div class="hora">
+                <h4>🕐 ATÉ 72 HORAS (2 DIAS ÚTEIS): NOTIFICAÇÃO À ANPD</h4>
+                <p><strong>Como notificar:</strong></p>
+                <ol>
+                    <li>Acessar: <a href="https://www.gov.br/anpd" target="_blank">www.gov.br/anpd</a></li>
+                    <li>Buscar: "Comunicação de Incidente de Segurança"</li>
+                    <li>Preencher formulário online com:
+                        <ul>
+                            <li>Descrição do incidente</li>
+                            <li>Data e hora da ocorrência</li>
+                            <li>Data e hora da descoberta</li>
+                            <li>Natureza dos dados afetados</li>
+                            <li>Número de titulares afetados (estimativa)</li>
+                            <li>Medidas técnicas e de segurança tomadas</li>
+                            <li>Riscos aos titulares</li>
+                            <li>Ações para mitigar danos</li>
+                            <li>Contato do DPO</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="alerta-critico">
+                    <h4 style="margin-top: 0;">📝 MODELO DE NOTIFICAÇÃO À ANPD</h4>
+                    <p><strong>Assunto:</strong> Comunicação de Incidente de Segurança - LGPD Art. 48</p>
+                    <p><strong>Controlador:</strong> <span class="campo-editar">[Nome do Condomínio]</span> - CNPJ <span class="campo-editar">[XX.XXX.XXX/XXXX-XX]</span></p>
+                    <p><strong>DPO:</strong> <span class="campo-editar">[Nome]</span> - <span class="campo-editar">[email]</span></p>
+                    <hr style="margin: 15px 0;">
+                    <p><strong>1. DESCRIÇÃO DO INCIDENTE:</strong><br>
+                    <span class="campo-editar">[Ex: No dia DD/MM/AAAA, um funcionário do condomínio compartilhou indevidamente vídeo de câmera de segurança em grupo de WhatsApp, expondo imagens de morador em situação constrangedora]</span></p>
+
+                    <p><strong>2. DATA/HORA:</strong><br>
+                    Ocorrência: <span class="campo-editar">[DD/MM/AAAA às HH:MM]</span><br>
+                    Descoberta: <span class="campo-editar">[DD/MM/AAAA às HH:MM]</span></p>
+
+                    <p><strong>3. DADOS AFETADOS:</strong><br>
+                    <span class="campo-editar">[Ex: Imagens de vídeo (dados pessoais) de 1 morador, captadas em [local] no dia [data]]</span></p>
+
+                    <p><strong>4. NÚMERO DE TITULARES:</strong><br>
+                    <span class="campo-editar">[Ex: 1 pessoa identificada]</span></p>
+
+                    <p><strong>5. MEDIDAS TOMADAS:</strong></p>
+                    <ul>
+                        <li><span class="campo-editar">[Ex: Demissão por justa causa do funcionário]</span></li>
+                        <li><span class="campo-editar">[Ex: Solicitação de remoção do vídeo aos membros do grupo]</span></li>
+                        <li><span class="campo-editar">[Ex: Reforço de treinamento com demais funcionários]</span></li>
+                        <li><span class="campo-editar">[Ex: Implementação de log de acesso individual]</span></li>
+                    </ul>
+
+                    <p><strong>6. RISCO AOS TITULARES:</strong><br>
+                    <span class="campo-editar">[Ex: Risco de constrangimento e dano moral. Exposição da privacidade.]</span></p>
+
+                    <p><strong>7. AÇÕES PARA MITIGAR:</strong><br>
+                    <span class="campo-editar">[Ex: Comunicação ao morador afetado. Oferecimento de suporte. Revisão de políticas de acesso.]</span></p>
+                </div>
+            </div>
+
+            <div class="hora">
+                <h4>🕐 SIMULTÂNEO: COMUNICAÇÃO AOS AFETADOS</h4>
+                <p><strong>Quando comunicar moradores?</strong></p>
+                <ul>
+                    <li>✅ Sempre que houver risco ou dano relevante</li>
+                    <li>✅ Se ANPD determinar</li>
+                    <li>✅ Mesmo se não notificar ANPD, comunique os afetados</li>
+                </ul>
+
+                <div style="background: #f8fafc; padding: 20px; border: 1px solid #ddd; border-radius: 5px; margin: 15px 0;">
+                    <h4>📧 MODELO DE COMUNICADO AO MORADOR AFETADO</h4>
+                    <p><strong>Assunto:</strong> Comunicação Importante - Incidente de Segurança</p>
+                    <p>Prezado(a) <span class="campo-editar">[Nome do Morador]</span>,</p>
+                    <p>Comunicamos, com pesar, a ocorrência de um incidente de segurança envolvendo dados pessoais seus.</p>
+
+                    <p><strong>O que aconteceu:</strong><br>
+                    <span class="campo-editar">[Descrição clara e objetiva do ocorrido]</span></p>
+
+                    <p><strong>Dados afetados:</strong><br>
+                    <span class="campo-editar">[Ex: Imagens de vídeo de câmera de segurança do dia DD/MM]</span></p>
+
+                    <p><strong>Medidas tomadas pelo condomínio:</strong></p>
+                    <ul>
+                        <li><span class="campo-editar">[Ex: Demissão do responsável]</span></li>
+                        <li><span class="campo-editar">[Ex: Solicitação de remoção do conteúdo]</span></li>
+                        <li><span class="campo-editar">[Ex: Notificação à ANPD]</span></li>
+                        <li><span class="campo-editar">[Ex: Reforço de segurança]</span></li>
+                    </ul>
+
+                    <p><strong>O que você pode fazer:</strong></p>
+                    <ul>
+                        <li>Registrar Boletim de Ocorrência (se desejar)</li>
+                        <li>Buscar orientação jurídica sobre eventual indenização</li>
+                        <li>Reclamar à ANPD: www.gov.br/anpd</li>
+                    </ul>
+
+                    <p><strong>Canal para dúvidas:</strong><br>
+                    DPO: <span class="campo-editar">[Nome]</span> - <span class="campo-editar">[email]</span> - <span class="campo-editar">[telefone]</span></p>
+
+                    <p>Lamentamos profundamente o ocorrido e nos colocamos à disposição.</p>
+
+                    <p>Atenciosamente,<br>
+                    <span class="campo-editar">[Nome do Síndico]</span><br>
+                    Síndico<br>
+                    Condomínio <span class="campo-editar">[Nome]</span></p>
+                </div>
+            </div>
+
+            <div class="hora">
+                <h4>🕐 ATÉ 7 DIAS: INVESTIGAÇÃO COMPLETA</h4>
+                <div class="checklist">
+                    <h4 style="margin-top: 0;">✅ Checklist de Investigação:</h4>
+                    <ul>
+                        <li>⬜ Identificar causa raiz (por que aconteceu?)</li>
+                        <li>⬜ Determinar responsável (quem? como?)</li>
+                        <li>⬜ Avaliar falhas de processo</li>
+                        <li>⬜ Identificar vulnerabilidades do sistema</li>
+                        <li>⬜ Coletar evidências (logs, testemunhos, prints)</li>
+                        <li>⬜ Documentar TUDO em Relatório de Incidente</li>
+                        <li>⬜ Definir ações corretivas</li>
+                        <li>⬜ Implementar correções imediatas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="hora">
+                <h4>🕐 ATÉ 30 DIAS: PREVENÇÃO E MELHORIA</h4>
+                <div class="checklist">
+                    <h4 style="margin-top: 0;">✅ Ações de Prevenção:</h4>
+                    <ul>
+                        <li>⬜ Revisar Política de Privacidade</li>
+                        <li>⬜ Atualizar procedimentos de segurança</li>
+                        <li>⬜ Treinar novamente TODOS os funcionários</li>
+                        <li>⬜ Implementar controles adicionais</li>
+                        <li>⬜ Atualizar este Plano de Resposta</li>
+                        <li>⬜ Avaliar necessidade de consultoria externa</li>
+                        <li>⬜ Considerar seguro cyber (se viável)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2>3. 📞 CONTATOS EMERGENCIAIS</h2>
+
+        <div class="contato">
+            <h4>🚨 EQUIPE DE RESPOSTA A INCIDENTES</h4>
+            <table>
+                <tr>
+                    <th>Função</th>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                </tr>
+                <tr>
+                    <td><strong>DPO/Coordenador</strong></td>
+                    <td><span class="campo-editar">[Nome]</span></td>
+                    <td><span class="campo-editar">[(XX) XXXXX-XXXX]</span></td>
+                    <td><span class="campo-editar">[email]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Síndico</strong></td>
+                    <td><span class="campo-editar">[Nome]</span></td>
+                    <td><span class="campo-editar">[(XX) XXXXX-XXXX]</span></td>
+                    <td><span class="campo-editar">[email]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Subsíndico</strong></td>
+                    <td><span class="campo-editar">[Nome]</span></td>
+                    <td><span class="campo-editar">[(XX) XXXXX-XXXX]</span></td>
+                    <td><span class="campo-editar">[email]</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="contato">
+            <h4>🏛️ ÓRGÃOS E ENTIDADES EXTERNAS</h4>
+            <table>
+                <tr>
+                    <th>Órgão</th>
+                    <th>Quando Acionar</th>
+                    <th>Contato</th>
+                </tr>
+                <tr>
+                    <td><strong>ANPD</strong><br>Autoridade Nacional de Proteção de Dados</td>
+                    <td>Incidentes com risco relevante</td>
+                    <td>www.gov.br/anpd<br>Formulário online</td>
+                </tr>
+                <tr>
+                    <td><strong>Polícia Civil</strong><br>Delegacia de Crimes Cibernéticos</td>
+                    <td>Crime, invasão, roubo</td>
+                    <td>Boletim de Ocorrência<br>Delegacia local</td>
+                </tr>
+                <tr>
+                    <td><strong>Advogado do Condomínio</strong></td>
+                    <td>SEMPRE (orientação)</td>
+                    <td><span class="campo-editar">[Nome/Telefone]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Empresa de Segurança</strong></td>
+                    <td>Problemas técnicos</td>
+                    <td><span class="campo-editar">[Nome/Telefone]</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Seguradora</strong><br>(se houver seguro cyber)</td>
+                    <td>Avaliar cobertura</td>
+                    <td><span class="campo-editar">[Nome/Telefone]</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>4. 📋 FORMULÁRIO DE REGISTRO DE INCIDENTE</h2>
+        <div style="background: #f8fafc; padding: 25px; border: 2px solid #3b82f6; border-radius: 8px; margin: 20px 0;">
+            <h3 style="margin-top: 0;">REGISTRO DE INCIDENTE Nº <span class="campo-editar">[____]</span></h3>
+
+            <p><strong>Data/Hora da Ocorrência:</strong> <span class="campo-editar">[DD/MM/AAAA às HH:MM]</span></p>
+            <p><strong>Data/Hora da Descoberta:</strong> <span class="campo-editar">[DD/MM/AAAA às HH:MM]</span></p>
+            <p><strong>Descoberto por:</strong> <span class="campo-editar">[Nome/Cargo]</span></p>
+
+            <hr style="margin: 15px 0;">
+
+            <p><strong>Descrição do Incidente:</strong></p>
+            <p><span class="campo-editar">[Descrever o que aconteceu de forma detalhada]</span></p>
+
+            <p><strong>Tipo de Incidente:</strong></p>
+            <p>⬜ Vazamento de dados &nbsp;&nbsp; ⬜ Acesso não autorizado &nbsp;&nbsp; ⬜ Perda de equipamento<br>
+            ⬜ Invasão &nbsp;&nbsp; ⬜ Compartilhamento indevido &nbsp;&nbsp; ⬜ Outro: <span class="campo-editar">______</span></p>
+
+            <p><strong>Dados Afetados:</strong></p>
+            <p>⬜ Imagens de vídeo &nbsp;&nbsp; ⬜ Cadastro de moradores &nbsp;&nbsp; ⬜ Dados financeiros<br>
+            ⬜ Outros: <span class="campo-editar">______________________</span></p>
+
+            <p><strong>Número de Pessoas Afetadas:</strong> <span class="campo-editar">[____]</span></p>
+
+            <p><strong>Gravidade:</strong> ⬜ Baixa &nbsp;&nbsp; ⬜ Média &nbsp;&nbsp; ⬜ Alta &nbsp;&nbsp; ⬜ Crítica</p>
+
+            <hr style="margin: 15px 0;">
+
+            <p><strong>Medidas de Contenção Tomadas:</strong></p>
+            <p><span class="campo-editar">[Listar todas as ações imediatas]</span></p>
+
+            <p><strong>Notificação à ANPD:</strong> ⬜ SIM (data: <span class="campo-editar">____</span>) &nbsp;&nbsp; ⬜ NÃO (justificativa: <span class="campo-editar">____</span>)</p>
+
+            <p><strong>Comunicação aos Afetados:</strong> ⬜ SIM (data: <span class="campo-editar">____</span>) &nbsp;&nbsp; ⬜ NÃO (justificativa: <span class="campo-editar">____</span>)</p>
+
+            <p><strong>Boletim de Ocorrência:</strong> ⬜ SIM (nº: <span class="campo-editar">____</span>) &nbsp;&nbsp; ⬜ NÃO</p>
+
+            <hr style="margin: 15px 0;">
+
+            <p><strong>Causa Raiz Identificada:</strong></p>
+            <p><span class="campo-editar">[Após investigação]</span></p>
+
+            <p><strong>Ações Corretivas Implementadas:</strong></p>
+            <p><span class="campo-editar">[Listar melhorias]</span></p>
+
+            <hr style="margin: 15px 0;">
+
+            <p><strong>Responsável pelo Registro:</strong> <span class="campo-editar">[Nome/Cargo]</span></p>
+            <p><strong>Assinatura:</strong> ___________________________________ &nbsp;&nbsp; <strong>Data:</strong> <span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+
+        <h2>5. ❌ O QUE NÃO FAZER</h2>
+        <div class="alerta-critico">
+            <ul>
+                <li>❌ <strong>NÃO</strong> deletar evidências (logs, gravações, mensagens)</li>
+                <li>❌ <strong>NÃO</strong> esconder o problema ("vai passar")</li>
+                <li>❌ <strong>NÃO</strong> demorar para agir (prazo de 72h é LEI)</li>
+                <li>❌ <strong>NÃO</strong> deixar de comunicar os afetados</li>
+                <li>❌ <strong>NÃO</strong> omitir informações à ANPD (multa aumenta)</li>
+                <li>❌ <strong>NÃO</strong> culpar as vítimas</li>
+                <li>❌ <strong>NÃO</strong> improvisar (siga este plano)</li>
+            </ul>
+        </div>
+
+        <h2>6. TREINAMENTO E SIMULAÇÕES</h2>
+        <p>Para garantir que este plano funcione:</p>
+        <ul>
+            <li>✅ Treinar DPO e síndico anualmente sobre este procedimento</li>
+            <li>✅ Fazer simulação de incidente (teste) a cada 6 meses</li>
+            <li>✅ Revisar contatos emergenciais semestralmente</li>
+            <li>✅ Atualizar plano após cada incidente real</li>
+        </ul>
+
+        <div style="margin-top: 50px; padding-top: 30px; border-top: 2px solid #ddd; text-align: center;">
+            <p><strong>Aprovado por:</strong></p>
+            <p><span class="campo-editar">[Nome do Síndico]</span></p>
+            <p>Síndico</p>
+            <p>_______________________________________</p>
+            <p>Assinatura</p>
+            <p><span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+
+        <div style="margin-top: 30px; background: #f8fafc; padding: 15px; border-radius: 5px; text-align: center; font-size: 0.85em;">
+            <p><strong>Documento elaborado em conformidade com o Art. 48 da Lei 13.709/2018 (LGPD)</strong></p>
+            <p>Versão 1.0 | <span class="campo-editar">[DD/MM/AAAA]</span></p>
+            <p><strong>⚠️ MANTENHA ESTE DOCUMENTO EM LOCAL DE FÁCIL ACESSO</strong></p>
+        </div>
+    </div>
+</body>
+</html>

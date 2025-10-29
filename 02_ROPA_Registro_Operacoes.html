@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROPA - Registro de Operações de Tratamento de Dados</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .document {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #1e40af;
+            border-bottom: 3px solid #1e40af;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background: #eff6ff;
+            padding: 20px;
+            border-left: 4px solid #3b82f6;
+            margin: 20px 0;
+        }
+        .campo-editar {
+            background: #fef3c7;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #92400e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9em;
+        }
+        th {
+            background: #1e40af;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .header-info {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        @media print {
+            body { background: white; margin: 0; }
+            .document { box-shadow: none; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <h1>📊 ROPA - REGISTRO DE OPERAÇÕES DE TRATAMENTO DE DADOS PESSOAIS</h1>
+
+        <div class="info-box">
+            <p><strong>📝 O que é o ROPA?</strong></p>
+            <p>O ROPA (Registro de Operações de Tratamento) é um documento <strong>OBRIGATÓRIO</strong> pela LGPD onde
+            o Condomínio documenta TODAS as atividades que envolvem tratamento de dados pessoais.</p>
+            <p><strong>Base Legal:</strong> Art. 37 da LGPD - Obrigação de manter registros das operações de tratamento de dados pessoais.</p>
+        </div>
+
+        <div class="header-info">
+            <p><strong>CONTROLADOR (Condomínio):</strong> <span class="campo-editar">[NOME DO CONDOMÍNIO]</span></p>
+            <p><strong>CNPJ:</strong> <span class="campo-editar">[XX.XXX.XXX/XXXX-XX]</span></p>
+            <p><strong>Endereço:</strong> <span class="campo-editar">[Endereço completo]</span></p>
+            <p><strong>DPO/Encarregado:</strong> <span class="campo-editar">[Nome do DPO]</span></p>
+            <p><strong>Contato DPO:</strong> <span class="campo-editar">[dpo@condominio.com.br]</span></p>
+            <p><strong>Data de Preenchimento:</strong> <span class="campo-editar">[DD/MM/AAAA]</span></p>
+            <p><strong>Última Atualização:</strong> <span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+
+        <h2>REGISTRO DAS OPERAÇÕES</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Nº</th>
+                    <th style="width: 15%;">Atividade</th>
+                    <th style="width: 15%;">Dados Tratados</th>
+                    <th style="width: 15%;">Titular</th>
+                    <th style="width: 15%;">Finalidade</th>
+                    <th style="width: 12%;">Base Legal</th>
+                    <th style="width: 10%;">Prazo de Retenção</th>
+                    <th style="width: 13%;">Compartilhamento</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Operação 1: Câmeras de Segurança -->
+                <tr>
+                    <td><strong>01</strong></td>
+                    <td><strong>Sistema de Câmeras de Segurança</strong></td>
+                    <td>
+                        • Imagem (vídeo)<br>
+                        • Data/hora<br>
+                        • Localização (área)
+                    </td>
+                    <td>
+                        • Moradores<br>
+                        • Visitantes<br>
+                        • Funcionários<br>
+                        • Prestadores de serviço
+                    </td>
+                    <td>
+                        • Segurança patrimonial<br>
+                        • Proteção física<br>
+                        • Prevenção/investigação de crimes
+                    </td>
+                    <td>
+                        • Interesse legítimo (Art. 7º, IX LGPD)<br>
+                        • Proteção da vida (Art. 7º, VII)
+                    </td>
+                    <td>
+                        <span class="campo-editar">[30 dias]</span><br>
+                        <small>Exceção: 90 dias se houver ocorrência</small>
+                    </td>
+                    <td>
+                        • Empresa de segurança (manutenção)<br>
+                        • Autoridades (mediante ofício)
+                    </td>
+                </tr>
+
+                <!-- Operação 2: Cadastro de Moradores -->
+                <tr>
+                    <td><strong>02</strong></td>
+                    <td><strong>Cadastro de Moradores</strong></td>
+                    <td>
+                        • Nome completo<br>
+                        • CPF/RG<br>
+                        • Unidade<br>
+                        • Telefone<br>
+                        • E-mail<br>
+                        • Placa veículo
+                    </td>
+                    <td>
+                        • Proprietários<br>
+                        • Locatários<br>
+                        • Ocupantes
+                    </td>
+                    <td>
+                        • Identificação<br>
+                        • Comunicação<br>
+                        • Cobrança de taxas<br>
+                        • Controle de acesso
+                    </td>
+                    <td>
+                        • Execução de contrato (Art. 7º, V LGPD)<br>
+                        • Obrigação legal (Art. 7º, II)
+                    </td>
+                    <td>
+                        Enquanto durar relação condominial + 5 anos (prescrição)
+                    </td>
+                    <td>
+                        • Administradora (se houver)<br>
+                        • Advogado<br>
+                        • Contador
+                    </td>
+                </tr>
+
+                <!-- Operação 3: Livro de Registro de Visitantes -->
+                <tr>
+                    <td><strong>03</strong></td>
+                    <td><strong>Livro de Registro de Visitantes</strong></td>
+                    <td>
+                        • Nome<br>
+                        • RG<br>
+                        • Data/hora entrada<br>
+                        • Data/hora saída<br>
+                        • Unidade visitada
+                    </td>
+                    <td>
+                        • Visitantes<br>
+                        • Prestadores de serviço
+                    </td>
+                    <td>
+                        • Segurança<br>
+                        • Controle de acesso<br>
+                        • Rastreamento em caso de ocorrência
+                    </td>
+                    <td>
+                        • Interesse legítimo (Art. 7º, IX LGPD)
+                    </td>
+                    <td>
+                        <span class="campo-editar">[60 dias]</span>
+                    </td>
+                    <td>
+                        • Nenhum (dados internos)<br>
+                        • Autoridades (mediante ofício)
+                    </td>
+                </tr>
+
+                <!-- Operação 4: Controle de Entregas -->
+                <tr>
+                    <td><strong>04</strong></td>
+                    <td><strong>Controle de Entregas / Encomendas</strong></td>
+                    <td>
+                        • Nome destinatário<br>
+                        • Unidade<br>
+                        • Data/hora recebimento<br>
+                        • Assinatura
+                    </td>
+                    <td>
+                        • Moradores
+                    </td>
+                    <td>
+                        • Controle de entregas<br>
+                        • Comprovação de recebimento
+                    </td>
+                    <td>
+                        • Interesse legítimo (Art. 7º, IX LGPD)
+                    </td>
+                    <td>
+                        <span class="campo-editar">[30 dias]</span>
+                    </td>
+                    <td>
+                        • Nenhum
+                    </td>
+                </tr>
+
+                <!-- Operação 5: Dados de Funcionários -->
+                <tr>
+                    <td><strong>05</strong></td>
+                    <td><strong>Gestão de Funcionários</strong></td>
+                    <td>
+                        • Nome completo<br>
+                        • CPF/RG<br>
+                        • Endereço<br>
+                        • Telefone<br>
+                        • Dados bancários<br>
+                        • Carteira trabalho
+                    </td>
+                    <td>
+                        • Porteiros<br>
+                        • Zelador<br>
+                        • Limpeza<br>
+                        • Outros funcionários
+                    </td>
+                    <td>
+                        • Gestão trabalhista<br>
+                        • Pagamento de salários<br>
+                        • Cumprimento obrigações legais (INSS, FGTS)
+                    </td>
+                    <td>
+                        • Obrigação legal (Art. 7º, II LGPD)<br>
+                        • Execução de contrato (Art. 7º, V)
+                    </td>
+                    <td>
+                        Durante relação + 5 anos após rescisão (prescrição trabalhista)
+                    </td>
+                    <td>
+                        • Contador<br>
+                        • Escritório contabilidade<br>
+                        • Instituição bancária<br>
+                        • Órgãos governamentais (Receita, INSS)
+                    </td>
+                </tr>
+
+                <!-- Operação 6: Reserva de Áreas Comuns -->
+                <tr>
+                    <td><strong>06</strong></td>
+                    <td><strong>Reserva de Salão de Festas / Áreas Comuns</strong></td>
+                    <td>
+                        • Nome solicitante<br>
+                        • Unidade<br>
+                        • Telefone<br>
+                        • Data/horário evento
+                    </td>
+                    <td>
+                        • Moradores
+                    </td>
+                    <td>
+                        • Controle de reservas<br>
+                        • Contato em caso de necessidade
+                    </td>
+                    <td>
+                        • Execução de contrato (Art. 7º, V LGPD)
+                    </td>
+                    <td>
+                        <span class="campo-editar">[6 meses]</span> após evento
+                    </td>
+                    <td>
+                        • Nenhum
+                    </td>
+                </tr>
+
+                <!-- Operação 7: Financeiro -->
+                <tr>
+                    <td><strong>07</strong></td>
+                    <td><strong>Cobrança de Taxas Condominiais</strong></td>
+                    <td>
+                        • Nome<br>
+                        • CPF<br>
+                        • Unidade<br>
+                        • Dados bancários (se débito automático)<br>
+                        • Histórico de pagamentos
+                    </td>
+                    <td>
+                        • Proprietários<br>
+                        • Locatários responsáveis
+                    </td>
+                    <td>
+                        • Cobrança de taxas<br>
+                        • Gestão financeira<br>
+                        • Cumprimento obrigações fiscais
+                    </td>
+                    <td>
+                        • Obrigação legal (Art. 7º, II LGPD)<br>
+                        • Execução de contrato (Art. 7º, V)
+                    </td>
+                    <td>
+                        5 anos (prazo fiscal)
+                    </td>
+                    <td>
+                        • Banco (débito automático)<br>
+                        • Contador<br>
+                        • Advogado (cobrança judicial)<br>
+                        • Receita Federal
+                    </td>
+                </tr>
+
+                <!-- Operação 8: Atas e Assembleias -->
+                <tr>
+                    <td><strong>08</strong></td>
+                    <td><strong>Atas de Assembleias</strong></td>
+                    <td>
+                        • Nome dos presentes<br>
+                        • Unidade<br>
+                        • Assinatura
+                    </td>
+                    <td>
+                        • Condôminos participantes
+                    </td>
+                    <td>
+                        • Registro de decisões<br>
+                        • Cumprimento obrigação legal (Código Civil)
+                    </td>
+                    <td>
+                        • Obrigação legal (Art. 7º, II LGPD)
+                    </td>
+                    <td>
+                        Permanente (arquivo histórico)
+                    </td>
+                    <td>
+                        • Registro de Imóveis (quando necessário)<br>
+                        • Advogado
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>MEDIDAS DE SEGURANÇA IMPLEMENTADAS</h2>
+        <div class="info-box">
+            <h3>Medidas Técnicas:</h3>
+            <ul>
+                <li>✅ Controle de acesso físico (equipamentos em local trancado)</li>
+                <li>✅ Senhas fortes e individualizadas</li>
+                <li>✅ Log de acesso aos sistemas</li>
+                <li>✅ Backup periódico de dados críticos</li>
+                <li>✅ Exclusão automática conforme prazos definidos</li>
+                <li>✅ <span class="campo-editar">[Adicionar outras medidas específicas]</span></li>
+            </ul>
+
+            <h3>Medidas Organizacionais:</h3>
+            <ul>
+                <li>✅ Política de Privacidade publicada</li>
+                <li>✅ Procedimentos documentados</li>
+                <li>✅ Treinamento de funcionários</li>
+                <li>✅ Termos de Confidencialidade assinados</li>
+                <li>✅ Revisão periódica de acessos</li>
+                <li>✅ Plano de Resposta a Incidentes</li>
+                <li>✅ <span class="campo-editar">[Adicionar outras medidas específicas]</span></li>
+            </ul>
+        </div>
+
+        <h2>OPERADORES DE DADOS (Terceiros que Tratam Dados em Nome do Condomínio)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Operador</th>
+                    <th>Serviço Prestado</th>
+                    <th>Dados Acessados</th>
+                    <th>Contrato com Cláusulas LGPD?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="campo-editar">[Nome da Empresa de Segurança]</span></td>
+                    <td>Instalação e manutenção de câmeras</td>
+                    <td>Imagens (vídeo)</td>
+                    <td><span class="campo-editar">[SIM / NÃO]</span> ⚠️ OBRIGATÓRIO</td>
+                </tr>
+                <tr>
+                    <td><span class="campo-editar">[Nome da Administradora]</span></td>
+                    <td>Gestão condominial</td>
+                    <td>Cadastro moradores, dados financeiros</td>
+                    <td><span class="campo-editar">[SIM / NÃO]</span> ⚠️ OBRIGATÓRIO</td>
+                </tr>
+                <tr>
+                    <td><span class="campo-editar">[Nome do Escritório Contábil]</span></td>
+                    <td>Contabilidade e folha de pagamento</td>
+                    <td>Dados financeiros, dados funcionários</td>
+                    <td><span class="campo-editar">[SIM / NÃO]</span> ⚠️ OBRIGATÓRIO</td>
+                </tr>
+                <tr>
+                    <td><span class="campo-editar">[Outros...]</span></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-box" style="background: #fef2f2; border-left-color: #ef4444;">
+            <h3 style="color: #991b1b;">⚠️ ATENÇÃO: Contratos com Operadores</h3>
+            <p>TODOS os fornecedores que acessam dados pessoais DEVEM ter contrato com cláusulas específicas de LGPD.
+            Use o modelo <strong>"08_Contrato_Empresa_Seguranca_LGPD.html"</strong>.</p>
+        </div>
+
+        <h2>HISTÓRICO DE ATUALIZAÇÕES DESTE ROPA</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Data</th>
+                    <th style="width: 40%;">Alteração</th>
+                    <th style="width: 40%;">Responsável</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="campo-editar">[DD/MM/AAAA]</span></td>
+                    <td>Criação inicial do ROPA</td>
+                    <td><span class="campo-editar">[Nome do DPO]</span></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 50px; padding-top: 30px; border-top: 2px solid #ddd; text-align: center;">
+            <p><strong>Responsável pelo ROPA:</strong></p>
+            <p><span class="campo-editar">[Nome do DPO/Síndico]</span></p>
+            <p><span class="campo-editar">[Cargo]</span></p>
+            <p>_______________________________________</p>
+            <p>Assinatura</p>
+            <p><span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+
+        <div style="margin-top: 30px; background: #f8fafc; padding: 15px; border-radius: 5px; text-align: center; font-size: 0.85em;">
+            <p><strong>Documento elaborado em conformidade com o Art. 37 da Lei 13.709/2018 (LGPD)</strong></p>
+            <p>Este ROPA deve ser revisado e atualizado periodicamente (recomendado: a cada 6 meses ou quando houver alterações)</p>
+        </div>
+    </div>
+</body>
+</html>
