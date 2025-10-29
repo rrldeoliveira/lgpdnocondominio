@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central LGPD para Condomínios - Guia Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #1e40af 50%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #93c5fd;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #475569;
+        }
+
+        .nav-tab:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            padding: 20px;
+            margin: -30px -30px 20px -30px;
+            border-radius: 15px 15px 0 0;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-header.success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .card-header.danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .card-header.warning { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .card-header.info { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+        .card-header.purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+        .area-card {
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .area-card.expanded {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .area-details {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .area-details.show {
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .badge.success { background: #d1fae5; color: #065f46; }
+        .badge.danger { background: #fee2e2; color: #991b1b; }
+        .badge.warning { background: #fef3c7; color: #92400e; }
+        .badge.info { background: #dbeafe; color: #1e40af; }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            border-radius: 5px;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .checklist li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .scenario {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .scenario-header {
+            padding: 15px;
+            background: #f8fafc;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .scenario-header:hover {
+            background: #e2e8f0;
+        }
+
+        .scenario-body {
+            display: none;
+            padding: 20px;
+        }
+
+        .scenario-body.show {
+            display: block;
+        }
+
+        .info-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid;
+        }
+
+        .info-box.blue { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }
+        .info-box.green { background: #f0fdf4; border-color: #10b981; color: #065f46; }
+        .info-box.red { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+        .info-box.yellow { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+
+        .document-download {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e2e8f0;
+        }
+
+        .document-download:hover {
+            background: #e2e8f0;
+            border-color: #3b82f6;
+            transform: translateX(5px);
+        }
+
+        .document-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #3b82f6;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid white;
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid;
+            font-weight: 500;
+        }
+
+        .alert-danger {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .nav-tabs, .footer {
+                display: none;
+            }
+            .card {
+                page-break-inside: avoid;
+            }
+        }
+
+        .icon {
+            display: inline-block;
+            width: 1.2em;
+            height: 1.2em;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin: 25px 0 15px 0;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #334155;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        h4 {
+            color: #475569;
+            margin: 15px 0 10px 0;
+            font-size: 1.1em;
+        }
+
+        ul:not(.checklist) {
+            padding-left: 20px;
+        }
+
+        ul:not(.checklist) li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .nota-importante {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 6px solid #dc2626;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .nota-importante h4 {
+            color: #991b1b;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📹 Central LGPD para Condomínios</h1>
+            <p>Guia Completo e Prático para Conformidade com a Lei Geral de Proteção de Dados</p>
+            <p style="font-size: 0.9em; margin-top: 10px; color: #cbd5e1;">
+                Versão 2.0 - Atualizado em 2025 | Tudo que você precisa em um só lugar
+            </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('introducao')">🏠 Introdução</button>
+            <button class="nav-tab" onclick="showTab('areas')">📍 Onde Filmar</button>
+            <button class="nav-tab" onclick="showTab('cenarios')">🎯 Cenários Práticos</button>
+            <button class="nav-tab" onclick="showTab('direitos')">⚖️ Direitos dos Moradores</button>
+            <button class="nav-tab" onclick="showTab('implementacao')">🔧 Implementação</button>
+            <button class="nav-tab" onclick="showTab('documentos')">📄 Documentos</button>
+            <button class="nav-tab" onclick="showTab('incidentes')">🚨 Incidentes</button>
+            <button class="nav-tab" onclick="showTab('checklist')">✅ Checklist Final</button>
+        </div>
+
+        <!-- Tab: Introdução -->
+        <div id="introducao" class="tab-content active">
+            <div class="card">
+                <div class="card-header info">
+                    📚 O que é LGPD e por que seu condomínio precisa estar em conformidade?
+                </div>
+
+                <h2>Lei Geral de Proteção de Dados (Lei 13.709/2018)</h2>
+                <p style="font-size: 1.1em; line-height: 1.8; margin: 20px 0;">
+                    A LGPD regula como empresas, órgãos públicos e <strong>condomínios</strong> devem coletar,
+                    armazenar, tratar e compartilhar dados pessoais. Imagens de câmeras de segurança são
+                    consideradas <span class="highlight">dados pessoais</span>, pois permitem identificar pessoas.
+                </p>
+
+                <div class="grid grid-2">
+                    <div class="info-box blue">
+                        <h4>🎯 O que é Dado Pessoal?</h4>
+                        <p>Qualquer informação relacionada a pessoa identificada ou identificável:</p>
+                        <ul>
+                            <li>Nome, CPF, RG</li>
+                            <li><strong>Imagem (fotos, vídeos)</strong></li>
+                            <li>Placa de veículo</li>
+                            <li>Endereço, telefone, e-mail</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box yellow">
+                        <h4>⚠️ Por que Condomínios Precisam se Preocupar?</h4>
+                        <ul>
+                            <li>Câmeras gravam imagens = tratamento de dados</li>
+                            <li>LGPD se aplica a TODOS os condomínios</li>
+                            <li>Síndico pode responder pessoalmente</li>
+                            <li>Multas podem chegar a R$ 50 milhões</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger">
+                    <h4>⚖️ Responsabilidade Legal</h4>
+                    <p><strong>O condomínio E o síndico</strong> podem ser responsabilizados por:</p>
+                    <ul>
+                        <li>📌 Uso indevido de câmeras (filmagem de áreas privativas)</li>
+                        <li>📌 Vazamento ou compartilhamento não autorizado de imagens</li>
+                        <li>📌 Falta de transparência sobre o sistema de monitoramento</li>
+                        <li>📌 Não atendimento aos direitos dos moradores</li>
+                    </ul>
+                </div>
+
+                <h2>🏛️ Bases Legais para Câmeras em Condomínios</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Base Legal</th>
+                            <th>Descrição</th>
+                            <th>Quando Usar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Interesse Legítimo</strong><br>(Art. 7º, IX LGPD)</td>
+                            <td>Proteção patrimonial e segurança do condomínio</td>
+                            <td>✅ Áreas comuns (hall, garagem, elevador)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consentimento</strong><br>(Art. 7º, I LGPD)</td>
+                            <td>Autorização expressa do morador</td>
+                            <td>⚠️ Áreas específicas onde possa haver dúvida</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Proteção da Vida</strong><br>(Art. 7º, VII LGPD)</td>
+                            <td>Proteção da incolumidade física</td>
+                            <td>✅ Situações de emergência</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab: Áreas -->
+        <div id="areas" class="tab-content">
+            <div class="grid grid-3">
+                <!-- Áreas Comuns - PODE -->
+                <div class="card area-card" onclick="toggleArea('area-comum')">
+                    <div class="card-header success">
+                        👥 Áreas Comuns
+                    </div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <span class="badge success" style="font-size: 1.2em; padding: 10px 20px;">✓ PODE FILMAR</span>
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">
+                        <strong>Fundamento:</strong> Interesse legítimo do condomínio (Art. 7º, IX LGPD)
+                    </p>
+
+                    <div id="area-comum" class="area-details">
+                        <h4>📍 Locais Permitidos:</h4>
+                        <ul>
+                            <li>✅ Hall de entrada</li>
+                            <li>✅ Corredores</li>
+                            <li>✅ Elevadores</li>
+                            <li>✅ Escadas</li>
+                            <li>✅ Garagem / Estacionamento</li>
+                            <li>✅ Portaria</li>
+                            <li>✅ Salão de festas</li>
+                            <li>✅ Piscina</li>
+                            <li>✅ Quadra esportiva</li>
+                            <li>✅ Academia</li>
+                            <li>✅ Playground</li>
+                            <li>✅ Área externa comum</li>
+                        </ul>
+
+                        <h4 style="margin-top: 20px;">⚠️ Cuidados Obrigatórios:</h4>
+                        <ul class="checklist">
+                            <li>Colocar placas de aviso visíveis</li>
+                            <li>Definir ângulo de câmeras (não focar em portas)</li>
+                            <li>Limitar tempo de armazenamento (30-60 dias)</li>
+                            <li>Controlar acesso às gravações</li>
+                            <li>Aprovar em assembleia</li>
+                            <li>Nomear responsável (DPO)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Áreas Privativas - NÃO PODE -->
+                <div class="card area-card" onclick="toggleArea('area-privativa')">
+                    <div class="card-header danger">
+                        🔒 Áreas Privativas
+                    </div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <span class="badge danger" style="font-size: 1.2em; padding: 10px 20px;">✗ NÃO PODE FILMAR</span>
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">
+                        <strong>Fundamento:</strong> Direito à intimidade e vida privada (Art. 5º, X CF)
+                    </p>
+
+                    <div id="area-privativa" class="area-details">
+                        <h4>🚫 Locais Proibidos:</h4>
+                        <ul>
+                            <li>❌ Interior de apartamentos</li>
+                            <li>❌ Varandas privativas</li>
+                            <li>❌ Janelas (permitindo ver o interior)</li>
+                            <li>❌ Portas de apartamentos (foco direto)</li>
+                            <li>❌ Jardins privativos</li>
+                            <li>❌ Áreas privativas de cobertura</li>
+                        </ul>
+
+                        <div class="nota-importante">
+                            <h4>⚖️ CONSEQUÊNCIAS LEGAIS</h4>
+                            <ul>
+                                <li><strong>Criminal:</strong> Crime de violação de intimidade (Art. 216-B do Código Penal) - Pena: 6 meses a 1 ano</li>
+                                <li><strong>Cível:</strong> Danos morais para cada morador afetado</li>
+                                <li><strong>LGPD:</strong> Multa de até 2% do faturamento (até R$ 50 milhões)</li>
+                            </ul>
+                        </div>
+
+                        <h4 style="margin-top: 20px;">✅ Como Evitar Problemas:</h4>
+                        <ul class="checklist">
+                            <li>Posicionar câmeras estrategicamente</li>
+                            <li>Usar ângulo que capture só áreas comuns</li>
+                            <li>NUNCA fazer zoom em portas/janelas</li>
+                            <li>Testar ângulo antes da instalação definitiva</li>
+                            <li>Documentar posicionamento das câmeras</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Áreas Sensíveis - PROIBIDO -->
+                <div class="card area-card" onclick="toggleArea('area-sensivel')">
+                    <div class="card-header warning">
+                        ⚠️ Áreas Sensíveis
+                    </div>
+                    <div style="text-align: center; margin: 20px 0;">
+                        <span class="badge danger" style="font-size: 1.2em; padding: 10px 20px;">✗✗ TOTALMENTE PROIBIDO</span>
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">
+                        <strong>Fundamento:</strong> Dados sensíveis (Art. 11 LGPD) + Crime
+                    </p>
+
+                    <div id="area-sensivel" class="area-details">
+                        <h4>🚫 NUNCA INSTALAR CÂMERAS:</h4>
+                        <ul>
+                            <li>❌❌ Banheiros</li>
+                            <li>❌❌ Vestiários</li>
+                            <li>❌❌ Saunas</li>
+                            <li>❌❌ Duchas</li>
+                            <li>❌❌ Provadores</li>
+                            <li>❌❌ Salas de massagem</li>
+                            <li>❌❌ Consultórios médicos</li>
+                        </ul>
+
+                        <div class="alert alert-danger">
+                            <h4>🚨 CRIME GRAVE</h4>
+                            <p><strong>Art. 216-B do Código Penal:</strong></p>
+                            <p>"Produzir, fotografar, filmar ou registrar, por qualquer meio, conteúdo com cena de nudez ou ato sexual ou libidinoso de caráter íntimo e privado sem autorização dos participantes."</p>
+                            <p style="margin-top: 15px;"><strong>Pena:</strong> Detenção de 6 meses a 1 ano + multa</p>
+                            <p><strong>Agravantes:</strong> Se divulgar, pena aumenta de 1/3 até metade</p>
+                        </div>
+
+                        <div class="info-box red">
+                            <h4>⚠️ Responsabilidade Solidária</h4>
+                            <p>Tanto o <strong>condomínio</strong> quanto o <strong>síndico</strong> podem ser processados:</p>
+                            <ul>
+                                <li>Criminalmente (prisão)</li>
+                                <li>Civilmente (indenização)</li>
+                                <li>Administrativamente (multa ANPD)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Cenários Práticos -->
+        <div id="cenarios" class="tab-content">
+            <div class="card">
+                <div class="card-header warning">
+                    🎯 Cenários Reais e Como Resolver
+                </div>
+
+                <!-- Cenário 1 -->
+                <div class="scenario">
+                    <div class="scenario-header" onclick="toggleScenario('scenario1')">
+                        <strong>Cenário 1:</strong> Síndico quer instalar câmeras sem consultar ninguém
+                    </div>
+                    <div id="scenario1" class="scenario-body">
+                        <div class="info-box blue">
+                            <h4>📋 Situação:</h4>
+                            <p>O síndico, preocupado com a segurança, contratou uma empresa e instalou 15 câmeras pelo condomínio sem avisar os moradores e sem aprovação em assembleia.</p>
+                        </div>
+
+                        <div class="info-box red">
+                            <h4>⛔ Problema:</h4>
+                            <p><strong>ERRO GRAVE!</strong> Decisão unilateral sem base legal:</p>
+                            <ul>
+                                <li>Viola princípio da transparência (Art. 6º, VI LGPD)</li>
+                                <li>Não há aprovação coletiva dos condôminos</li>
+                                <li>Falta de finalidade documentada</li>
+                                <li>Ausência de base legal adequada</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box green">
+                            <h4>✅ Solução Correta:</h4>
+                            <ol>
+                                <li><strong>Convocar assembleia ordinária ou extraordinária</strong></li>
+                                <li><strong>Incluir na pauta:</strong>
+                                    <ul>
+                                        <li>Justificativa (segurança patrimonial)</li>
+                                        <li>Locais onde serão instaladas</li>
+                                        <li>Quantidade de câmeras</li>
+                                        <li>Tempo de armazenamento (30-60 dias)</li>
+                                        <li>Quem terá acesso às imagens</li>
+                                        <li>Orçamento</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Aprovar por maioria simples</strong></li>
+                                <li><strong>Documentar na ata</strong></li>
+                                <li><strong>Nomear DPO (Encarregado de Dados)</strong></li>
+                                <li><strong>Instalar placas de aviso</strong></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cenário 2 -->
+                <div class="scenario">
+                    <div class="scenario-header" onclick="toggleScenario('scenario2')">
+                        <strong>Cenário 2:</strong> Condomínio guarda gravações por 2 anos
+                    </div>
+                    <div id="scenario2" class="scenario-body">
+                        <div class="info-box blue">
+                            <h4>📋 Situação:</h4>
+                            <p>O condomínio guarda TODAS as gravações por 2 anos em um HD externo, "para garantir" caso precise no futuro.</p>
+                        </div>
+
+                        <div class="info-box red">
+                            <h4>⛔ Problema:</h4>
+                            <p><strong>EXCESSO DE ARMAZENAMENTO!</strong></p>
+                            <ul>
+                                <li>Viola princípio da <strong>necessidade</strong> (Art. 6º, III LGPD)</li>
+                                <li>Dados devem ser mantidos apenas pelo tempo necessário</li>
+                                <li>Aumenta risco de vazamento</li>
+                                <li>Sem justificativa para período tão longo</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box green">
+                            <h4>✅ Solução Correta:</h4>
+                            <p><strong>Prazo recomendado: 30 a 60 dias</strong></p>
+                            <ul>
+                                <li>✅ Definir prazo proporcional à finalidade</li>
+                                <li>✅ Configurar exclusão automática após o prazo</li>
+                                <li>✅ <strong>Exceção:</strong> Se houver ocorrência (furto, acidente), pode manter aquela gravação específica por mais tempo</li>
+                                <li>✅ Documentar exceções em relatório</li>
+                            </ul>
+
+                            <h4 style="margin-top: 15px;">📝 Tabela de Prazos Recomendados:</h4>
+                            <table>
+                                <tr>
+                                    <th>Finalidade</th>
+                                    <th>Prazo Máximo</th>
+                                </tr>
+                                <tr>
+                                    <td>Segurança patrimonial (rotina)</td>
+                                    <td>30 dias</td>
+                                </tr>
+                                <tr>
+                                    <td>Investigação de ocorrência específica</td>
+                                    <td>60-90 dias</td>
+                                </tr>
+                                <tr>
+                                    <td>Processo judicial em andamento</td>
+                                    <td>Até conclusão do processo</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cenário 3 -->
+                <div class="scenario">
+                    <div class="scenario-header" onclick="toggleScenario('scenario3')">
+                        <strong>Cenário 3:</strong> Moradora pede para ver imagens dela mesma
+                    </div>
+                    <div id="scenario3" class="scenario-body">
+                        <div class="info-box blue">
+                            <h4>📋 Situação:</h4>
+                            <p>Uma moradora quer ver as imagens dela saindo da garagem ontem às 18h, pois acha que riscaram seu carro.</p>
+                        </div>
+
+                        <div class="info-box yellow">
+                            <h4>⚠️ Problema:</h4>
+                            <p>Síndico não sabe se pode, como atender, qual o prazo, se pode cobrar, etc.</p>
+                        </div>
+
+                        <div class="info-box green">
+                            <h4>✅ Direito Garantido pela LGPD:</h4>
+                            <p><strong>Art. 18, II - Direito de Acesso</strong></p>
+                            <p>O morador TEM DIREITO de acessar dados pessoais dele (incluindo imagens)</p>
+
+                            <h4 style="margin-top: 20px;">📋 Procedimento Correto:</h4>
+                            <ol>
+                                <li><strong>Receber solicitação por escrito</strong> (e-mail ou formulário)</li>
+                                <li><strong>Identificar o solicitante</strong> (conferir se é realmente morador)</li>
+                                <li><strong>Localizar as imagens</strong> (data, hora, local)</li>
+                                <li><strong>Verificar se há outras pessoas</strong> nas imagens:
+                                    <ul>
+                                        <li>Se SIM: desfocar/ocultar terceiros (proteger privacidade deles)</li>
+                                        <li>Se NÃO: pode fornecer normalmente</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Fornecer em até 15 dias</strong></li>
+                                <li><strong>SEM CUSTO</strong> (é direito do morador)</li>
+                                <li><strong>Documentar o atendimento</strong> (registrar data, horário fornecido)</li>
+                            </ol>
+
+                            <div class="info-box blue" style="margin-top: 15px;">
+                                <h4>💡 Dica Prática:</h4>
+                                <p>Crie um <strong>Formulário de Solicitação de Acesso a Dados</strong> (disponível na aba Documentos)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cenário 4 -->
+                <div class="scenario">
+                    <div class="scenario-header" onclick="toggleScenario('scenario4')">
+                        <strong>Cenário 4:</strong> Funcionário vazou vídeo no WhatsApp
+                    </div>
+                    <div id="scenario4" class="scenario-body">
+                        <div class="info-box blue">
+                            <h4>📋 Situação:</h4>
+                            <p>Um porteiro achou engraçado um morador caindo no elevador e compartilhou o vídeo no grupo de WhatsApp dos funcionários. O vídeo viralizou.</p>
+                        </div>
+
+                        <div class="info-box red">
+                            <h4>🚨 GRAVÍSSIMO!</h4>
+                            <p><strong>Uso indevido e compartilhamento não autorizado de dados pessoais</strong></p>
+                            <ul>
+                                <li>❌ Viola finalidade (segurança) - usado para entretenimento</li>
+                                <li>❌ Compartilhamento sem consentimento</li>
+                                <li>❌ Exposição vexatória do morador</li>
+                                <li>❌ Vazamento de dados pessoais</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box yellow">
+                            <h4>⚖️ Consequências Legais:</h4>
+                            <table>
+                                <tr>
+                                    <th>Esfera</th>
+                                    <th>Responsável</th>
+                                    <th>Penalidade</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>LGPD</strong></td>
+                                    <td>Condomínio</td>
+                                    <td>Multa até R$ 50 milhões</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Civil</strong></td>
+                                    <td>Condomínio + Funcionário</td>
+                                    <td>Danos morais (R$ 10 mil a R$ 100 mil+)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Trabalhista</strong></td>
+                                    <td>Funcionário</td>
+                                    <td>Demissão por justa causa</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Criminal</strong></td>
+                                    <td>Funcionário</td>
+                                    <td>Violação de intimidade (Art. 216-B CP)</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="info-box green">
+                            <h4>✅ Como Prevenir:</h4>
+                            <ul class="checklist">
+                                <li>Treinamento obrigatório para funcionários sobre LGPD</li>
+                                <li>Termo de Confidencialidade assinado</li>
+                                <li>Controle rígido de acesso (senha individual)</li>
+                                <li>Log de acessos (quem viu, quando)</li>
+                                <li>Proibição expressa de gravação/fotografia de telas</li>
+                                <li>Cláusula de demissão por justa causa no contrato</li>
+                            </ul>
+
+                            <h4 style="margin-top: 20px;">🚨 Se Acontecer, Ação Imediata:</h4>
+                            <ol>
+                                <li>Notificar ANPD em até 72h (incidente de segurança)</li>
+                                <li>Comunicar o morador afetado</li>
+                                <li>Solicitar remoção do conteúdo</li>
+                                <li>Aplicar medidas disciplinares ao funcionário</li>
+                                <li>Documentar tudo</li>
+                                <li>Revisar controles de acesso</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cenário 5 -->
+                <div class="scenario">
+                    <div class="scenario-header" onclick="toggleScenario('scenario5')">
+                        <strong>Cenário 5:</strong> Polícia pede imagens de investigação
+                    </div>
+                    <div id="scenario5" class="scenario-body">
+                        <div class="info-box blue">
+                            <h4>📋 Situação:</h4>
+                            <p>Um policial civil ligou pedindo imagens da semana passada para investigar um crime na região.</p>
+                        </div>
+
+                        <div class="info-box yellow">
+                            <h4>⚠️ Cuidado!</h4>
+                            <p>Não pode fornecer imagens sem procedimento legal correto.</p>
+                        </div>
+
+                        <div class="info-box green">
+                            <h4>✅ Procedimento Correto:</h4>
+                            <ol>
+                                <li><strong>Exigir Ofício Formal ou Mandado Judicial</strong>
+                                    <ul>
+                                        <li>Telefone não é suficiente</li>
+                                        <li>Verificar autenticidade do documento</li>
+                                        <li>Conferir dados da autoridade</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Verificar se o pedido está dentro dos limites legais:</strong>
+                                    <ul>
+                                        <li>Data e horário específicos</li>
+                                        <li>Local determinado</li>
+                                        <li>Justificativa da investigação</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Documentar o fornecimento:</strong>
+                                    <ul>
+                                        <li>Copiar o ofício/mandado</li>
+                                        <li>Registrar data e hora da entrega</li>
+                                        <li>Protocolo de recebimento</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Fornecer APENAS o solicitado</strong>
+                                    <ul>
+                                        <li>Não dar acesso ao sistema todo</li>
+                                        <li>Extrair apenas período solicitado</li>
+                                    </ul>
+                                </li>
+                            </ol>
+
+                            <div class="nota-importante">
+                                <h4>📌 Base Legal</h4>
+                                <p><strong>Art. 7º, II LGPD:</strong> Tratamento de dados para cumprimento de obrigação legal ou regulatória</p>
+                                <p><strong>CPP (Código de Processo Penal):</strong> Autoridades podem requisitar documentos relevantes para investigação</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cenário 6 -->
+                <div class="scenario">
+                    <div class="scenario-header" onclick="toggleScenario('scenario6')">
+                        <strong>Cenário 6:</strong> Vizinhos brigando - um quer imagens do outro
+                    </div>
+                    <div id="scenario6" class="scenario-body">
+                        <div class="info-box blue">
+                            <h4>📋 Situação:</h4>
+                            <p>Dois moradores brigaram na garagem. Um deles está processando o outro e pede as imagens ao síndico para usar como prova.</p>
+                        </div>
+
+                        <div class="info-box red">
+                            <h4>⛔ NÃO FORNEÇA sem autorização judicial!</h4>
+                            <p>O síndico NÃO PODE entregar imagens de terceiros para disputas privadas.</p>
+                        </div>
+
+                        <div class="info-box green">
+                            <h4>✅ Procedimento Correto:</h4>
+                            <ol>
+                                <li><strong>Informar ao morador:</strong>
+                                    <p>"As imagens só podem ser fornecidas mediante ordem judicial"</p>
+                                </li>
+                                <li><strong>Orientar:</strong>
+                                    <ul>
+                                        <li>Advogado do morador deve requerer em juízo</li>
+                                        <li>Juiz expedirá ofício ao condomínio</li>
+                                        <li>Com ofício, síndico fornece as imagens</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Aguardar ordem judicial</strong></li>
+                                <li><strong>Cumprir determinação apenas com documento oficial</strong></li>
+                            </ol>
+
+                            <div class="info-box yellow" style="margin-top: 15px;">
+                                <h4>💡 Por que não fornecer sem ordem judicial?</h4>
+                                <ul>
+                                    <li>Violaria privacidade do OUTRO morador</li>
+                                    <li>Síndico não pode tomar partido</li>
+                                    <li>Pode gerar processo do outro morador contra o condomínio</li>
+                                    <li>Falta base legal (LGPD exige fundamento)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Direitos dos Moradores -->
+        <div id="direitos" class="tab-content">
+            <div class="card">
+                <div class="card-header info">
+                    ⚖️ Direitos dos Titulares de Dados (Moradores)
+                </div>
+
+                <p style="font-size: 1.1em; margin: 20px 0;">
+                    A LGPD garante aos moradores <strong>10 direitos fundamentais</strong> sobre seus dados pessoais (incluindo imagens).
+                    O condomínio DEVE ter procedimentos para atender essas solicitações.
+                </p>
+
+                <h2>📋 Os 10 Direitos (Art. 18 LGPD)</h2>
+
+                <div class="grid grid-2">
+                    <!-- Direito 1 -->
+                    <div class="info-box blue">
+                        <h4>1️⃣ Confirmação da Existência de Tratamento</h4>
+                        <p><strong>O que é:</strong> Saber se o condomínio trata dados dele</p>
+                        <p><strong>Como atender:</strong> Confirmar que sim, há câmeras que capturam imagens do morador</p>
+                        <p><strong>Prazo:</strong> Imediato ou até 15 dias</p>
+                    </div>
+
+                    <!-- Direito 2 -->
+                    <div class="info-box blue">
+                        <h4>2️⃣ Acesso aos Dados</h4>
+                        <p><strong>O que é:</strong> Ver as próprias imagens gravadas</p>
+                        <p><strong>Como atender:</strong> Localizar imagens do período solicitado e fornecer (desfocando terceiros)</p>
+                        <p><strong>Prazo:</strong> Até 15 dias</p>
+                        <p><strong>Custo:</strong> GRATUITO (1ª solicitação)</p>
+                    </div>
+
+                    <!-- Direito 3 -->
+                    <div class="info-box blue">
+                        <h4>3️⃣ Correção de Dados Incompletos/Inexatos</h4>
+                        <p><strong>Aplicação em câmeras:</strong> Menos comum (imagens não são "corrigidas")</p>
+                        <p><strong>Exemplo:</strong> Se há cadastro com dados pessoais errados (nome, CPF), deve corrigir</p>
+                    </div>
+
+                    <!-- Direito 4 -->
+                    <div class="info-box blue">
+                        <h4>4️⃣ Anonimização, Bloqueio ou Eliminação</h4>
+                        <p><strong>O que é:</strong> Pedir exclusão de dados desnecessários ou excessivos</p>
+                        <p><strong>Aplicação:</strong> Se gravação foi além do período (ex: guarda por 2 anos), morador pode pedir exclusão</p>
+                        <p><strong>Exceção:</strong> Não se aplica se há base legal (segurança) e prazo adequado</p>
+                    </div>
+
+                    <!-- Direito 5 -->
+                    <div class="info-box blue">
+                        <h4>5️⃣ Portabilidade</h4>
+                        <p><strong>O que é:</strong> Receber dados em formato estruturado</p>
+                        <p><strong>Aplicação em câmeras:</strong> Fornecer vídeo em formato comum (MP4)</p>
+                    </div>
+
+                    <!-- Direito 6 -->
+                    <div class="info-box blue">
+                        <h4>6️⃣ Eliminação de Dados Tratados com Consentimento</h4>
+                        <p><strong>Aplicação:</strong> Se base legal for consentimento (raro em áreas comuns), morador pode revogar</p>
+                        <p><strong>Nota:</strong> Áreas comuns geralmente usam "interesse legítimo", não consentimento</p>
+                    </div>
+
+                    <!-- Direito 7 -->
+                    <div class="info-box blue">
+                        <h4>7️⃣ Informação sobre Compartilhamento</h4>
+                        <p><strong>O que é:</strong> Saber com quem o condomínio compartilhou os dados dele</p>
+                        <p><strong>Como atender:</strong> Informar se foi fornecido à polícia, empresa de segurança, etc.</p>
+                    </div>
+
+                    <!-- Direito 8 -->
+                    <div class="info-box blue">
+                        <h4>8️⃣ Informação sobre Não Consentimento</h4>
+                        <p><strong>O que é:</strong> Saber as consequências de não dar consentimento</p>
+                        <p><strong>Aplicação:</strong> Explicar que câmeras em áreas comuns não dependem de consentimento (base: interesse legítimo)</p>
+                    </div>
+
+                    <!-- Direito 9 -->
+                    <div class="info-box blue">
+                        <h4>9️⃣ Revogação do Consentimento</h4>
+                        <p><strong>Aplicação limitada:</strong> Só se consentimento foi a base legal</p>
+                        <p><strong>Áreas comuns:</strong> Não se aplica (base é interesse legítimo)</p>
+                    </div>
+
+                    <!-- Direito 10 -->
+                    <div class="info-box blue">
+                        <h4>🔟 Reclamação à ANPD</h4>
+                        <p><strong>O que é:</strong> Direito de reclamar à Autoridade Nacional de Proteção de Dados</p>
+                        <p><strong>Como informar:</strong> Morador pode reclamar pelo site da ANPD (www.gov.br/anpd)</p>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px;">📝 Como o Condomínio Deve Atender</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Passo 1: Criar Canal de Atendimento</h4>
+                        <ul>
+                            <li>E-mail oficial: dpo@[condominio].com.br ou lgpd@[condominio].com.br</li>
+                            <li>Formulário físico disponível na portaria</li>
+                            <li>Responsável designado (DPO)</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Passo 2: Receber Solicitação</h4>
+                        <ul>
+                            <li>Protocolar (dar número)</li>
+                            <li>Identificar o solicitante (CPF, nome, unidade)</li>
+                            <li>Verificar se é morador/funcionário</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Passo 3: Analisar Pedido</h4>
+                        <ul>
+                            <li>Qual direito está sendo exercido?</li>
+                            <li>É possível atender?</li>
+                            <li>Há exceções legais?</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Passo 4: Atender ou Justificar</h4>
+                        <ul>
+                            <li>Se POSSÍVEL: fornecer dados/informações</li>
+                            <li>Se NÃO POSSÍVEL: justificar legalmente</li>
+                            <li>Prazo: até 15 dias</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>Passo 5: Documentar</h4>
+                        <ul>
+                            <li>Registrar em planilha/sistema</li>
+                            <li>Guardar comprovante de atendimento</li>
+                            <li>Manter histórico (auditoria)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning" style="margin-top: 30px;">
+                    <h4>⚠️ Atenção: Prazo de 15 dias</h4>
+                    <p>A LGPD estabelece que o condomínio deve atender solicitações em prazo razoável, <strong>não superior a 15 dias</strong>.</p>
+                    <p>Se não for possível cumprir no prazo, deve informar o motivo e quando conseguirá atender.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Implementação -->
+        <div id="implementacao" class="tab-content">
+            <div class="card">
+                <div class="card-header purple">
+                    🔧 Passo a Passo: Como Implementar LGPD no Condomínio
+                </div>
+
+                <h2>🗓️ Roteiro de Implementação (8 Semanas)</h2>
+
+                <div class="timeline">
+                    <!-- Semana 1 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 1: Diagnóstico e Mapeamento</h4>
+                        <ul class="checklist">
+                            <li>Listar todas as câmeras instaladas (quantidade, localização)</li>
+                            <li>Mapear áreas filmadas</li>
+                            <li>Verificar ângulos (certifique-se que NÃO filmam áreas privativas)</li>
+                            <li>Identificar sistema de gravação (DVR, NVR, nuvem)</li>
+                            <li>Verificar tempo atual de armazenamento</li>
+                            <li>Listar quem tem acesso às imagens</li>
+                        </ul>
+                        <p><strong>Responsável:</strong> Síndico + Conselho</p>
+                    </div>
+
+                    <!-- Semana 2 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 2: Adequação Técnica</h4>
+                        <ul class="checklist">
+                            <li>Reposicionar câmeras que filmam áreas privativas</li>
+                            <li>Configurar exclusão automática após 30-60 dias</li>
+                            <li>Criar senhas individuais (acabar com senha compartilhada)</li>
+                            <li>Ativar log de acesso (registro de quem visualizou)</li>
+                            <li>Testar backup (para não perder imagens importantes)</li>
+                        </ul>
+                        <p><strong>Responsável:</strong> Empresa de segurança contratada</p>
+                    </div>
+
+                    <!-- Semana 3 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 3: Documentação Obrigatória</h4>
+                        <ul class="checklist">
+                            <li>Criar Política de Privacidade do Condomínio</li>
+                            <li>Preencher ROPA (Registro de Operações de Tratamento)</li>
+                            <li>Elaborar Procedimento de Atendimento a Direitos</li>
+                            <li>Criar Plano de Resposta a Incidentes</li>
+                            <li>Preparar minuta de Ata de Assembleia</li>
+                        </ul>
+                        <p><strong>Use os modelos da aba DOCUMENTOS</strong></p>
+                    </div>
+
+                    <!-- Semana 4 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 4: Aprovação em Assembleia</h4>
+                        <ul class="checklist">
+                            <li>Convocar assembleia (edital com 10 dias de antecedência)</li>
+                            <li>Incluir pauta LGPD:
+                                <ul>
+                                    <li>Ratificação/aprovação das câmeras</li>
+                                    <li>Locais de instalação</li>
+                                    <li>Tempo de armazenamento</li>
+                                    <li>Nomeação de DPO</li>
+                                </ul>
+                            </li>
+                            <li>Aprovar por maioria simples</li>
+                            <li>Lavrar ata detalhada</li>
+                            <li>Divulgar aprovação aos moradores</li>
+                        </ul>
+                    </div>
+
+                    <!-- Semana 5 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 5: Nomeação e Treinamento</h4>
+                        <ul class="checklist">
+                            <li>Nomear DPO (Encarregado de Dados):
+                                <ul>
+                                    <li>Pode ser síndico, subsíndico, conselheiro</li>
+                                    <li>Ou contratar terceiro especializado</li>
+                                </ul>
+                            </li>
+                            <li>Divulgar contato do DPO aos moradores</li>
+                            <li>Treinar DPO sobre LGPD</li>
+                            <li>Treinar funcionários (portaria, limpeza, zelador)</li>
+                            <li>Assinar Termo de Confidencialidade com funcionários</li>
+                        </ul>
+                    </div>
+
+                    <!-- Semana 6 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 6: Transparência</h4>
+                        <ul class="checklist">
+                            <li>Instalar placas de aviso em TODOS os locais filmados</li>
+                            <li>Afixar Política de Privacidade no quadro de avisos</li>
+                            <li>Enviar comunicado aos moradores (físico ou e-mail)</li>
+                            <li>Disponibilizar canal de dúvidas/solicitações</li>
+                            <li>Criar e-mail: lgpd@[condominio].com.br</li>
+                        </ul>
+                    </div>
+
+                    <!-- Semana 7 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 7: Contratos e Fornecedores</h4>
+                        <ul class="checklist">
+                            <li>Revisar contrato com empresa de segurança:
+                                <ul>
+                                    <li>Incluir cláusulas LGPD</li>
+                                    <li>Definir responsabilidades</li>
+                                    <li>Exigir medidas de segurança</li>
+                                </ul>
+                            </li>
+                            <li>Revisar contrato com empresa de monitoramento (se houver)</li>
+                            <li>Assinar Termo de Operador de Dados</li>
+                        </ul>
+                        <p><strong>Use modelo de contrato na aba DOCUMENTOS</strong></p>
+                    </div>
+
+                    <!-- Semana 8 -->
+                    <div class="timeline-item">
+                        <h4>📅 Semana 8: Revisão Final e Auditoria</h4>
+                        <ul class="checklist">
+                            <li>Revisar TODAS as etapas anteriores</li>
+                            <li>Verificar se documentação está completa</li>
+                            <li>Testar procedimentos de atendimento</li>
+                            <li>Fazer simulação de solicitação de acesso</li>
+                            <li>Fazer simulação de incidente</li>
+                            <li>Arquivar toda documentação</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px;">👥 Responsáveis e Papéis</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Papel</th>
+                            <th>Responsável</th>
+                            <th>Responsabilidades</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Controlador</strong></td>
+                            <td>Condomínio</td>
+                            <td>
+                                - Decide sobre tratamento de dados<br>
+                                - Responde pela conformidade<br>
+                                - Aprova políticas
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>DPO (Encarregado)</strong></td>
+                            <td>Pessoa designada</td>
+                            <td>
+                                - Canal de comunicação (moradores ↔ ANPD)<br>
+                                - Atende solicitações de titulares<br>
+                                - Orienta sobre LGPD<br>
+                                - Reporta incidentes
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Operador</strong></td>
+                            <td>Empresa de segurança</td>
+                            <td>
+                                - Executa instalação/manutenção<br>
+                                - Segue orientações do condomínio<br>
+                                - Garante segurança técnica
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Usuários</strong></td>
+                            <td>Síndico, porteiros</td>
+                            <td>
+                                - Acessam imagens apenas quando necessário<br>
+                                - Seguem procedimentos<br>
+                                - Mantêm confidencialidade
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="margin-top: 40px;">💰 Investimento Estimado</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Custo Estimado</th>
+                            <th>Observação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Placas de aviso</td>
+                            <td>R$ 200 - R$ 500</td>
+                            <td>Depende da quantidade</td>
+                        </tr>
+                        <tr>
+                            <td>Consultoria jurídica (opcional)</td>
+                            <td>R$ 1.500 - R$ 5.000</td>
+                            <td>Revisão de documentos</td>
+                        </tr>
+                        <tr>
+                            <td>Ajustes técnicos</td>
+                            <td>R$ 500 - R$ 2.000</td>
+                            <td>Reposicionamento, configurações</td>
+                        </tr>
+                        <tr>
+                            <td>Treinamento funcionários</td>
+                            <td>R$ 0 - R$ 1.000</td>
+                            <td>Pode ser interno</td>
+                        </tr>
+                        <tr>
+                            <td>DPO terceirizado (opcional)</td>
+                            <td>R$ 300 - R$ 1.500/mês</td>
+                            <td>Se não usar pessoa interna</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TOTAL</strong></td>
+                            <td><strong>R$ 2.200 - R$ 10.000</strong></td>
+                            <td>Investimento inicial</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box green" style="margin-top: 20px;">
+                    <h4>💡 Dica de Economia</h4>
+                    <p>Você pode fazer a implementação COMPLETA SEM CUSTOS se:</p>
+                    <ul>
+                        <li>Usar os modelos gratuitos desta central</li>
+                        <li>Nomear alguém do condomínio como DPO (síndico ou conselheiro)</li>
+                        <li>Fazer treinamento interno (usando este guia)</li>
+                        <li>Apenas investir em placas (obrigatório)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Documentos -->
+        <div id="documentos" class="tab-content">
+            <div class="card">
+                <div class="card-header success">
+                    📄 Documentos Prontos para Download
+                </div>
+
+                <p style="font-size: 1.1em; margin: 20px 0;">
+                    Todos os documentos essenciais para conformidade LGPD. Basta baixar, personalizar e usar!
+                </p>
+
+                <h2>📋 Documentos Obrigatórios</h2>
+
+                <div class="document-download" onclick="alert('📥 Download do documento: POLÍTICA DE PRIVACIDADE\n\nEste documento está disponível nos arquivos complementares gerados.\nArquivo: 01_Politica_Privacidade_Condominio.html')">
+                    <div class="document-icon">📜</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">1. Política de Privacidade do Condomínio</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Documento que explica como o condomínio trata dados pessoais. Deve ser afixado e disponibilizado aos moradores.
+                        </p>
+                    </div>
+                    <span class="badge info">HTML + DOCX</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download do documento: ROPA\n\nEste documento está disponível nos arquivos complementares.\nArquivo: 02_ROPA_Registro_Operacoes.html')">
+                    <div class="document-icon">📊</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">2. ROPA - Registro de Operações de Tratamento</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Planilha que documenta TODAS as operações de tratamento de dados do condomínio (obrigatório pela LGPD).
+                        </p>
+                    </div>
+                    <span class="badge info">HTML + XLSX</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: PROCEDIMENTO DE ATENDIMENTO\n\nArquivo: 03_Procedimento_Direitos_Titulares.html')">
+                    <div class="document-icon">⚖️</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">3. Procedimento de Atendimento aos Direitos dos Titulares</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Passo a passo de como atender solicitações de moradores (acesso a dados, exclusão, etc.).
+                        </p>
+                    </div>
+                    <span class="badge info">HTML + DOCX</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: PLANO DE INCIDENTES\n\nArquivo: 04_Plano_Resposta_Incidentes.html')">
+                    <div class="document-icon">🚨</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">4. Plano de Resposta a Incidentes de Segurança</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            O que fazer em caso de vazamento, invasão ou acesso não autorizado (inclui notificação à ANPD).
+                        </p>
+                    </div>
+                    <span class="badge info">HTML + DOCX</span>
+                </div>
+
+                <h2 style="margin-top: 40px;">📝 Modelos Práticos</h2>
+
+                <div class="document-download" onclick="alert('📥 Download: MODELO DE ATA\n\nArquivo: 05_Modelo_Ata_Assembleia.html')">
+                    <div class="document-icon">📝</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">5. Modelo de Ata de Assembleia (Aprovação LGPD)</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Ata pronta para aprovação das câmeras e nomeação de DPO.
+                        </p>
+                    </div>
+                    <span class="badge success">DOCX</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: FORMULÁRIO DE SOLICITAÇÃO\n\nArquivo: 06_Formulario_Solicitacao_Acesso.html')">
+                    <div class="document-icon">📋</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">6. Formulário de Solicitação de Acesso a Dados</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Formulário para moradores solicitarem acesso às próprias imagens.
+                        </p>
+                    </div>
+                    <span class="badge success">DOCX + PDF</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: TERMO DE CONFIDENCIALIDADE\n\nArquivo: 07_Termo_Confidencialidade_Funcionarios.html')">
+                    <div class="document-icon">🔒</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">7. Termo de Confidencialidade para Funcionários</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Documento que funcionários devem assinar se comprometendo a não divulgar imagens.
+                        </p>
+                    </div>
+                    <span class="badge success">DOCX + PDF</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: CONTRATO COM CLÁUSULAS LGPD\n\nArquivo: 08_Contrato_Empresa_Seguranca_LGPD.html')">
+                    <div class="document-icon">📑</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">8. Modelo de Contrato com Empresa de Segurança (Cláusulas LGPD)</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Cláusulas obrigatórias para contratos com prestadores de serviço que acessam dados.
+                        </p>
+                    </div>
+                    <span class="badge success">DOCX</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: MODELOS DE PLACAS\n\nArquivo: 09_Modelos_Placas_Aviso.html')">
+                    <div class="document-icon">⚠️</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">9. Modelos de Placas de Aviso (para imprimir)</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Modelos prontos em diversos tamanhos (A4, A5) para afixar nas áreas monitoradas.
+                        </p>
+                    </div>
+                    <span class="badge success">PDF + PNG</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: COMUNICADO AOS MORADORES\n\nArquivo: 10_Comunicado_Moradores.html')">
+                    <div class="document-icon">📢</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">10. Comunicado aos Moradores sobre LGPD</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Carta/e-mail para informar os moradores sobre adequação à LGPD.
+                        </p>
+                    </div>
+                    <span class="badge success">DOCX + HTML</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: CHECKLIST COMPLETO\n\nArquivo: 11_Checklist_Conformidade_LGPD.html')">
+                    <div class="document-icon">✅</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">11. Checklist de Conformidade LGPD</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Lista de verificação completa com todos os itens para conformidade.
+                        </p>
+                    </div>
+                    <span class="badge success">PDF + XLSX</span>
+                </div>
+
+                <div class="document-download" onclick="alert('📥 Download: PLANILHA DE CONTROLE\n\nArquivo: 12_Planilha_Controle_Solicitacoes.html')">
+                    <div class="document-icon">📊</div>
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 5px 0;">12. Planilha de Controle de Solicitações</h4>
+                        <p style="margin: 0; color: #64748b; font-size: 0.9em;">
+                            Planilha para registrar e controlar todas as solicitações de moradores.
+                        </p>
+                    </div>
+                    <span class="badge success">XLSX</span>
+                </div>
+
+                <div class="alert alert-warning" style="margin-top: 30px;">
+                    <h4>📌 Como Usar os Documentos</h4>
+                    <ol>
+                        <li>Clique no documento desejado</li>
+                        <li>Abra o arquivo HTML no navegador</li>
+                        <li>Personalize com os dados do seu condomínio (substitua os campos em [COLCHETES])</li>
+                        <li>Salve ou imprima</li>
+                        <li>Arquive uma cópia (física e digital)</li>
+                    </ol>
+                    <p style="margin-top: 10px;"><strong>Atenção:</strong> Todos os documentos estão em formato editável. Adapte conforme a realidade do seu condomínio.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Incidentes -->
+        <div id="incidentes" class="tab-content">
+            <div class="card">
+                <div class="card-header danger">
+                    🚨 Gestão de Incidentes de Segurança
+                </div>
+
+                <h2>O que é um Incidente de Segurança?</h2>
+                <p style="font-size: 1.1em; line-height: 1.8; margin: 20px 0;">
+                    Qualquer situação que comprometa a <strong>segurança, confidencialidade ou integridade</strong> dos dados pessoais.
+                    A LGPD obriga o condomínio a ter um <span class="highlight">Plano de Resposta a Incidentes</span>.
+                </p>
+
+                <h2>📋 Tipos de Incidentes em Condomínios</h2>
+
+                <div class="grid grid-2">
+                    <div class="info-box red">
+                        <h4>🔴 Incidentes Graves (Notificar ANPD)</h4>
+                        <ul>
+                            <li><strong>Vazamento público:</strong> Vídeos divulgados na internet</li>
+                            <li><strong>Invasão do sistema:</strong> Hackers acessaram gravações</li>
+                            <li><strong>Roubo de equipamento:</strong> DVR/HD roubado com imagens</li>
+                            <li><strong>Compartilhamento massivo:</strong> Funcionário enviou vários vídeos</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-box yellow">
+                        <h4>🟡 Incidentes Médios (Investigar e Remediar)</h4>
+                        <ul>
+                            <li><strong>Acesso não autorizado:</strong> Pessoa sem permissão viu imagens</li>
+                            <li><strong>Compartilhamento pontual:</strong> 1 vídeo enviado indevidamente</li>
+                            <li><strong>Perda de backup:</strong> HD externo extraviado</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px;">⏱️ Linha do Tempo de Resposta a Incidente</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>🕐 HORA 0: Detecção do Incidente</h4>
+                        <ul>
+                            <li>Identificar o que aconteceu</li>
+                            <li>Registrar data, hora, pessoa que descobriu</li>
+                            <li>NÃO DELETAR evidências</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🕐 ATÉ 1 HORA: Contenção Imediata</h4>
+                        <ul>
+                            <li>Bloquear acesso ao sistema (trocar senhas)</li>
+                            <li>Isolar equipamento comprometido</li>
+                            <li>Interromper vazamento se em andamento</li>
+                            <li>Acionar DPO e síndico</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🕐 ATÉ 6 HORAS: Avaliação de Impacto</h4>
+                        <ul>
+                            <li>Quantas pessoas foram afetadas?</li>
+                            <li>Que tipo de dados vazaram?</li>
+                            <li>Qual a gravidade? (baixa/média/alta)</li>
+                            <li>Há risco significativo aos moradores?</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🕐 ATÉ 24 HORAS: Decisão sobre Notificação</h4>
+                        <p><strong>Perguntas para decidir:</strong></p>
+                        <ul>
+                            <li>O incidente pode causar danos aos moradores? (constrangimento, discriminação, danos morais)</li>
+                            <li>Há risco de uso indevido dos dados?</li>
+                        </ul>
+                        <p><strong>Se SIM para qualquer questão: NOTIFICAR ANPD</strong></p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🕐 ATÉ 72 HORAS: Notificação à ANPD</h4>
+                        <p><strong>Prazo legal: 2 dias úteis (Art. 48 LGPD)</strong></p>
+                        <p><strong>Como notificar:</strong></p>
+                        <ul>
+                            <li>Acessar: <a href="https://www.gov.br/anpd" target="_blank">www.gov.br/anpd</a></li>
+                            <li>Preencher formulário de comunicação de incidente</li>
+                            <li>Informar:
+                                <ul>
+                                    <li>Descrição do incidente</li>
+                                    <li>Dados afetados</li>
+                                    <li>Número de titulares afetados</li>
+                                    <li>Medidas tomadas para contenção</li>
+                                    <li>Medidas para mitigar danos</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🕐 SIMULTÂNEO: Comunicação aos Afetados</h4>
+                        <p><strong>Quando comunicar moradores?</strong></p>
+                        <ul>
+                            <li>Se incidente pode causar dano ou risco relevante</li>
+                            <li>Se ANPD determinar</li>
+                        </ul>
+                        <p><strong>Como comunicar:</strong></p>
+                        <ul>
+                            <li>Comunicado oficial (carta, e-mail, aviso)</li>
+                            <li>Linguagem clara e acessível</li>
+                            <li>Informar:
+                                <ul>
+                                    <li>O que aconteceu</li>
+                                    <li>Que dados foram afetados</li>
+                                    <li>Medidas tomadas pelo condomínio</li>
+                                    <li>Orientações ao morador (ex: registrar BO)</li>
+                                    <li>Canal para dúvidas/contato</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🕐 7 DIAS APÓS: Investigação Completa</h4>
+                        <ul>
+                            <li>Identificar causa raiz</li>
+                            <li>Determinar responsável (se houver)</li>
+                            <li>Implementar correções definitivas</li>
+                            <li>Documentar TUDO (relatório de incidente)</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>🕐 30 DIAS APÓS: Prevenção</h4>
+                        <ul>
+                            <li>Revisar políticas e procedimentos</li>
+                            <li>Treinar novamente funcionários</li>
+                            <li>Implementar controles adicionais</li>
+                            <li>Atualizar Plano de Resposta a Incidentes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px;">📞 Contatos Importantes em Caso de Incidente</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Órgão/Entidade</th>
+                            <th>Quando Acionar</th>
+                            <th>Contato</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ANPD</strong><br>(Autoridade Nacional de Proteção de Dados)</td>
+                            <td>Incidentes com risco relevante</td>
+                            <td>www.gov.br/anpd<br>Formulário online</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Polícia Civil</strong><br>(Delegacia de Crimes Cibernéticos)</td>
+                            <td>Invasão, roubo, crime</td>
+                            <td>Boletim de Ocorrência<br>Delegacia local</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Advogado do Condomínio</strong></td>
+                            <td>Sempre (orientação jurídica)</td>
+                            <td>(contato do advogado)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Empresa de Segurança</strong></td>
+                            <td>Problemas técnicos</td>
+                            <td>(contato da empresa)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seguradora</strong><br>(se houver seguro cyber)</td>
+                            <td>Avaliar cobertura</td>
+                            <td>(contato da seguradora)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="alert alert-danger" style="margin-top: 30px;">
+                    <h4>⚠️ NÃO FAZER EM CASO DE INCIDENTE:</h4>
+                    <ul>
+                        <li>❌ Deletar evidências (logs, gravações)</li>
+                        <li>❌ Esconder o problema (vai piorar)</li>
+                        <li>❌ Demorar para agir (prazo de 72h é lei)</li>
+                        <li>❌ Não comunicar moradores afetados</li>
+                        <li>❌ Não notificar ANPD (multa pode aumentar)</li>
+                        <li>❌ Culpar vítimas ("vazou porque morador foi imprudente")</li>
+                    </ul>
+                </div>
+
+                <div class="info-box green" style="margin-top: 20px;">
+                    <h4>✅ MODELO DE PLANO DE RESPOSTA DISPONÍVEL</h4>
+                    <p>Use o documento <strong>"04_Plano_Resposta_Incidentes.html"</strong> na aba DOCUMENTOS</p>
+                    <p>Ele contém:</p>
+                    <ul>
+                        <li>Fluxograma de ação</li>
+                        <li>Modelos de comunicado</li>
+                        <li>Checklist de contenção</li>
+                        <li>Formulário de registro de incidente</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Checklist Final -->
+        <div id="checklist" class="tab-content">
+            <div class="card">
+                <div class="card-header success">
+                    ✅ Checklist Final de Conformidade LGPD
+                </div>
+
+                <p style="font-size: 1.2em; margin: 20px 0; font-weight: 500;">
+                    Use esta lista para verificar se seu condomínio está 100% em conformidade com a LGPD
+                </p>
+
+                <h2>🏛️ 1. Governança e Aprovação</h2>
+                <ul class="checklist">
+                    <li>Instalação de câmeras foi aprovada em assembleia</li>
+                    <li>Ata de assembleia documenta aprovação, locais e prazo de guarda</li>
+                    <li>DPO (Encarregado de Dados) foi nomeado formalmente</li>
+                    <li>Contato do DPO foi divulgado aos moradores</li>
+                </ul>
+
+                <h2>📹 2. Instalação e Posicionamento</h2>
+                <ul class="checklist">
+                    <li>Câmeras estão instaladas APENAS em áreas comuns</li>
+                    <li>Ângulo das câmeras NÃO capta áreas privativas (portas, janelas, varandas)</li>
+                    <li>NENHUMA câmera em áreas sensíveis (banheiros, vestiários, saunas)</li>
+                    <li>Mapa/diagrama de localização das câmeras foi criado</li>
+                    <li>Teste de ângulo foi realizado antes da fixação definitiva</li>
+                </ul>
+
+                <h2>⚠️ 3. Transparência e Avisos</h2>
+                <ul class="checklist">
+                    <li>Placas de aviso instaladas em TODAS as áreas monitoradas</li>
+                    <li>Placas contêm informação sobre LGPD e contato do DPO</li>
+                    <li>Política de Privacidade foi criada e está disponível aos moradores</li>
+                    <li>Comunicado oficial foi enviado aos moradores sobre as câmeras</li>
+                </ul>
+
+                <h2>🔒 4. Segurança e Acesso</h2>
+                <ul class="checklist">
+                    <li>Sistema de câmeras tem senha forte</li>
+                    <li>Cada usuário tem login individual (não há senha compartilhada)</li>
+                    <li>Log de acesso está ativado (registra quem visualizou imagens)</li>
+                    <li>Apenas pessoas autorizadas têm acesso (síndico, portaria)</li>
+                    <li>Equipamento está em local seguro e trancado</li>
+                </ul>
+
+                <h2>⏰ 5. Armazenamento e Retenção</h2>
+                <ul class="checklist">
+                    <li>Prazo de armazenamento foi definido (máx. 60 dias recomendado)</li>
+                    <li>Exclusão automática está configurada</li>
+                    <li>Backup das gravações é feito regularmente</li>
+                    <li>Backup está armazenado com segurança</li>
+                </ul>
+
+                <h2>📄 6. Documentação</h2>
+                <ul class="checklist">
+                    <li>Política de Privacidade criada</li>
+                    <li>ROPA (Registro de Operações de Tratamento) preenchido</li>
+                    <li>Procedimento de Atendimento a Direitos dos Titulares documentado</li>
+                    <li>Plano de Resposta a Incidentes elaborado</li>
+                    <li>Formulário de Solicitação de Acesso disponível</li>
+                </ul>
+
+                <h2>👷 7. Pessoas e Treinamento</h2>
+                <ul class="checklist">
+                    <li>Funcionários foram treinados sobre LGPD</li>
+                    <li>Termo de Confidencialidade foi assinado por todos com acesso</li>
+                    <li>Procedimento de acesso está documentado e é seguido</li>
+                    <li>Há consequências previstas para uso indevido (demissão por justa causa)</li>
+                </ul>
+
+                <h2>📞 8. Canal de Atendimento</h2>
+                <ul class="checklist">
+                    <li>Canal para solicitações está funcionando (e-mail, formulário)</li>
+                    <li>Processo de atendimento em até 15 dias está estabelecido</li>
+                    <li>Planilha de controle de solicitações está sendo usada</li>
+                </ul>
+
+                <h2>🤝 9. Contratos com Terceiros</h2>
+                <ul class="checklist">
+                    <li>Contrato com empresa de segurança contém cláusulas LGPD</li>
+                    <li>Responsabilidades estão claramente definidas</li>
+                    <li>Empresa fornecedora se comprometeu com segurança dos dados</li>
+                </ul>
+
+                <h2>🔄 10. Manutenção e Revisão</h2>
+                <ul class="checklist">
+                    <li>Revisão periódica das câmeras (semestral ou anual)</li>
+                    <li>Atualização de documentação quando há mudanças</li>
+                    <li>Treinamento de reciclagem para funcionários</li>
+                </ul>
+
+                <div class="text-center mt-20">
+                    <div style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 30px; border-radius: 15px; display: inline-block; min-width: 300px;">
+                        <h3 style="margin: 0 0 10px 0; color: white;">🎉 Parabéns!</h3>
+                        <p style="margin: 0; font-size: 1.1em;">
+                            Se você marcou TODOS os itens acima,<br>
+                            seu condomínio está <strong>100% em conformidade com a LGPD!</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning" style="margin-top: 30px;">
+                    <h4>📌 Lembre-se:</h4>
+                    <p>Conformidade LGPD não é "um projeto que termina". É um <strong>processo contínuo</strong>.</p>
+                    <ul>
+                        <li>Revise documentos anualmente</li>
+                        <li>Treine novos funcionários</li>
+                        <li>Atualize quando houver mudanças (novas câmeras, novos locais)</li>
+                        <li>Mantenha-se informado sobre orientações da ANPD</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3 style="color: white; margin-bottom: 15px;">Central LGPD para Condomínios</h3>
+            <p style="margin: 10px 0;">Desenvolvido para facilitar a conformidade com a Lei Geral de Proteção de Dados</p>
+            <p style="margin: 10px 0; font-size: 0.9em; color: #cbd5e1;">
+                Este material tem caráter educacional e informativo. Para situações complexas, consulte um advogado especializado em LGPD.
+            </p>
+            <p style="margin: 15px 0; font-size: 0.85em; color: #94a3b8;">
+                📚 Referências: Lei 13.709/2018 (LGPD) | Constituição Federal Art. 5º, X | Código Penal Art. 216-B | Orientações ANPD
+            </p>
+            <p style="margin: 10px 0; font-weight: 600;">
+                Versão 2.0 - 2025 | Todos os documentos incluídos
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Função para trocar abas
+        function showTab(tabId) {
+            // Esconder todas as tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Desativar todos os botões
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Mostrar tab selecionada
+            document.getElementById(tabId).classList.add('active');
+
+            // Ativar botão correspondente
+            event.target.classList.add('active');
+
+            // Scroll suave para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Função para expandir áreas
+        function toggleArea(areaId) {
+            const area = document.getElementById(areaId);
+            const card = area.closest('.area-card');
+
+            // Toggle da área
+            area.classList.toggle('show');
+            card.classList.toggle('expanded');
+        }
+
+        // Função para expandir cenários
+        function toggleScenario(scenarioId) {
+            const scenario = document.getElementById(scenarioId);
+            scenario.classList.toggle('show');
+        }
+
+        // Auto-expandir primeiro item de cada seção ao carregar
+        window.addEventListener('load', () => {
+            console.log('Central LGPD carregada com sucesso!');
+        });
+    </script>
+</body>
+</html>

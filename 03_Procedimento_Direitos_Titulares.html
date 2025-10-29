@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procedimento de Atendimento aos Direitos dos Titulares</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .document {
+            background: white;
+            padding: 50px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #1e40af;
+            border-bottom: 3px solid #1e40af;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #1e40af;
+            margin-top: 35px;
+            border-left: 5px solid #1e40af;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #2563eb;
+            margin-top: 25px;
+        }
+        .fluxo {
+            background: #eff6ff;
+            padding: 25px;
+            border-left: 5px solid #3b82f6;
+            margin: 25px 0;
+        }
+        .passo {
+            background: #f8fafc;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #10b981;
+        }
+        .passo h4 {
+            color: #065f46;
+            margin-top: 0;
+        }
+        .alerta {
+            background: #fef2f2;
+            padding: 20px;
+            border-left: 5px solid #ef4444;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            background: #1e40af;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .campo-editar {
+            background: #fef3c7;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #92400e;
+        }
+        ul {
+            line-height: 2;
+        }
+        @media print {
+            body { background: white; margin: 0; }
+            .document { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <h1>⚖️ PROCEDIMENTO DE ATENDIMENTO AOS DIREITOS DOS TITULARES DE DADOS</h1>
+
+        <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 30px 0;">
+            <p><strong>CONDOMÍNIO:</strong> <span class="campo-editar">[NOME DO CONDOMÍNIO]</span></p>
+            <p><strong>DPO/Encarregado:</strong> <span class="campo-editar">[Nome]</span></p>
+            <p><strong>Contato:</strong> <span class="campo-editar">[dpo@condominio.com.br]</span> | <span class="campo-editar">[(XX) XXXXX-XXXX]</span></p>
+            <p><strong>Vigência:</strong> <span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+
+        <h2>1. OBJETIVO</h2>
+        <p>
+            Este procedimento define como o Condomínio deve atender às solicitações de moradores, visitantes e
+            funcionários que desejam exercer seus direitos garantidos pela Lei Geral de Proteção de Dados (LGPD).
+        </p>
+
+        <h2>2. OS 10 DIREITOS DOS TITULARES (Art. 18 LGPD)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Nº</th>
+                    <th style="width: 30%;">Direito</th>
+                    <th style="width: 35%;">O que significa</th>
+                    <th style="width: 30%;">Exemplo prático</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>I</strong></td>
+                    <td>Confirmação de tratamento</td>
+                    <td>Saber se o Condomínio trata dados dele</td>
+                    <td>"Vocês têm dados meus?"</td>
+                </tr>
+                <tr>
+                    <td><strong>II</strong></td>
+                    <td>Acesso aos dados</td>
+                    <td>Ver quais dados o Condomínio possui</td>
+                    <td>"Quero ver as imagens de mim na câmera"</td>
+                </tr>
+                <tr>
+                    <td><strong>III</strong></td>
+                    <td>Correção</td>
+                    <td>Corrigir dados incompletos ou errados</td>
+                    <td>"Meu telefone está errado no cadastro"</td>
+                </tr>
+                <tr>
+                    <td><strong>IV</strong></td>
+                    <td>Anonimização/bloqueio/eliminação</td>
+                    <td>Excluir dados desnecessários ou excessivos</td>
+                    <td>"Por que guardam meus dados por 2 anos?"</td>
+                </tr>
+                <tr>
+                    <td><strong>V</strong></td>
+                    <td>Portabilidade</td>
+                    <td>Receber dados em formato estruturado</td>
+                    <td>"Quero cópia do vídeo em MP4"</td>
+                </tr>
+                <tr>
+                    <td><strong>VI</strong></td>
+                    <td>Eliminação (dados com consentimento)</td>
+                    <td>Apagar dados coletados com consentimento</td>
+                    <td>"Não quero mais que usem meu e-mail"</td>
+                </tr>
+                <tr>
+                    <td><strong>VII</strong></td>
+                    <td>Informação sobre compartilhamento</td>
+                    <td>Saber com quem dados foram compartilhados</td>
+                    <td>"Vocês passaram meus dados para alguém?"</td>
+                </tr>
+                <tr>
+                    <td><strong>VIII</strong></td>
+                    <td>Informação sobre não consentimento</td>
+                    <td>Consequências de não dar consentimento</td>
+                    <td>"O que acontece se eu não autorizar?"</td>
+                </tr>
+                <tr>
+                    <td><strong>IX</strong></td>
+                    <td>Revogação de consentimento</td>
+                    <td>Retirar autorização dada anteriormente</td>
+                    <td>"Quero cancelar minha autorização"</td>
+                </tr>
+                <tr>
+                    <td><strong>X</strong></td>
+                    <td>Reclamação à ANPD</td>
+                    <td>Direito de reclamar à autoridade</td>
+                    <td>"Vou reclamar na ANPD"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>3. FLUXO DE ATENDIMENTO</h2>
+
+        <div class="fluxo">
+            <h3 style="margin-top: 0;">📋 PASSO A PASSO GERAL</h3>
+            <ol>
+                <li><strong>RECEBIMENTO</strong> da solicitação (e-mail, formulário, presencial)</li>
+                <li><strong>PROTOCOLO</strong> e registro (dar número, data)</li>
+                <li><strong>IDENTIFICAÇÃO</strong> do solicitante (conferir se é titular)</li>
+                <li><strong>ANÁLISE</strong> do pedido (qual direito? é possível atender?)</li>
+                <li><strong>ATENDIMENTO ou JUSTIFICATIVA</strong> (em até 15 dias)</li>
+                <li><strong>DOCUMENTAÇÃO</strong> (guardar registro do atendimento)</li>
+            </ol>
+        </div>
+
+        <h2>4. PROCEDIMENTOS DETALHADOS POR TIPO DE DIREITO</h2>
+
+        <!-- DIREITO 1 -->
+        <div class="passo">
+            <h4>📌 DIREITO I: Confirmação de Tratamento</h4>
+            <p><strong>Solicitação:</strong> "Vocês tratam dados pessoais meus?"</p>
+            <p><strong>Como atender:</strong></p>
+            <ol>
+                <li>Confirmar: "Sim, tratamos seus dados"</li>
+                <li>Informar quais tipos:
+                    <ul>
+                        <li>Imagens das câmeras de segurança</li>
+                        <li>Cadastro de morador (nome, CPF, telefone, e-mail, unidade)</li>
+                        <li>Registro de entregas (se aplicável)</li>
+                        <li>[Outros conforme ROPA]</li>
+                    </ul>
+                </li>
+                <li>Enviar resposta por escrito</li>
+            </ol>
+            <p><strong>Prazo:</strong> Imediato ou até 15 dias</p>
+            <p><strong>Modelo de resposta:</strong> Disponível ao final deste documento</p>
+        </div>
+
+        <!-- DIREITO 2 -->
+        <div class="passo">
+            <h4>📌 DIREITO II: Acesso aos Dados (MAIS COMUM)</h4>
+            <p><strong>Solicitação:</strong> "Quero ver as imagens/dados que vocês têm de mim"</p>
+            <p><strong>Como atender (CÂMERAS):</strong></p>
+            <ol>
+                <li><strong>Identificar o solicitante:</strong>
+                    <ul>
+                        <li>Conferir CPF/RG</li>
+                        <li>Verificar se é realmente morador/visitante</li>
+                    </ul>
+                </li>
+                <li><strong>Localizar as imagens:</strong>
+                    <ul>
+                        <li>Data e horário solicitados</li>
+                        <li>Local específico (garagem, elevador, etc.)</li>
+                    </ul>
+                </li>
+                <li><strong>ATENÇÃO: Proteger terceiros!</strong>
+                    <ul>
+                        <li>Se há OUTRAS pessoas nas imagens: desfocar/ocultar rostos de terceiros</li>
+                        <li>Fornecer apenas trechos onde o solicitante aparece</li>
+                    </ul>
+                </li>
+                <li><strong>Fornecer:</strong>
+                    <ul>
+                        <li>Arquivo de vídeo (MP4 ou outro formato comum)</li>
+                        <li>Ou permitir visualização presencial (com protocolo de acesso)</li>
+                    </ul>
+                </li>
+                <li><strong>Documentar:</strong>
+                    <ul>
+                        <li>O que foi fornecido</li>
+                        <li>Para quem</li>
+                        <li>Quando</li>
+                        <li>Guardar comprovante de entrega</li>
+                    </ul>
+                </li>
+            </ol>
+            <p><strong>Prazo:</strong> Até 15 dias</p>
+            <p><strong>Custo:</strong> GRATUITO (primeira solicitação)</p>
+        </div>
+
+        <div class="alerta">
+            <h4 style="margin-top: 0;">⚠️ QUANDO NÃO ATENDER ACESSO:</h4>
+            <ul>
+                <li>❌ Solicitante pede imagens de OUTRAS pessoas (sem ser ele)</li>
+                <li>❌ Pedido genérico sem especificar data/hora/local</li>
+                <li>❌ Solicitante não comprova identidade</li>
+                <li>❌ Pedido abusivo/repetitivo (já atendido recentemente)</li>
+            </ul>
+            <p><strong>Nesses casos:</strong> Justificar por escrito o motivo da recusa (base legal)</p>
+        </div>
+
+        <!-- DIREITO 3 -->
+        <div class="passo">
+            <h4>📌 DIREITO III: Correção de Dados</h4>
+            <p><strong>Solicitação:</strong> "Meu telefone/e-mail/nome está errado no cadastro"</p>
+            <p><strong>Como atender:</strong></p>
+            <ol>
+                <li>Verificar informação atual no sistema</li>
+                <li>Solicitar comprovação da correção (documento, novo número, etc.)</li>
+                <li>Atualizar cadastro</li>
+                <li>Confirmar atualização ao solicitante</li>
+            </ol>
+            <p><strong>Prazo:</strong> Até 15 dias (mas pode ser imediato)</p>
+        </div>
+
+        <!-- DIREITO 4 -->
+        <div class="passo">
+            <h4>📌 DIREITO IV: Eliminação de Dados Excessivos</h4>
+            <p><strong>Solicitação:</strong> "Por que vocês guardam minhas imagens por [X] tempo?"</p>
+            <p><strong>Como atender:</strong></p>
+            <ol>
+                <li><strong>Explicar a finalidade</strong> (segurança patrimonial)</li>
+                <li><strong>Informar base legal</strong> (interesse legítimo)</li>
+                <li><strong>Justificar prazo:</strong>
+                    <ul>
+                        <li>Se prazo é razoável (30-60 dias): NÃO PRECISA excluir</li>
+                        <li>Se prazo é excessivo (ex: 2 anos): DEVE excluir ou reduzir</li>
+                    </ul>
+                </li>
+                <li>Se houver fundamento legal, pode recusar a exclusão (justificando)</li>
+            </ol>
+        </div>
+
+        <!-- DIREITO 7 -->
+        <div class="passo">
+            <h4>📌 DIREITO VII: Informação sobre Compartilhamento</h4>
+            <p><strong>Solicitação:</strong> "Com quem vocês compartilharam meus dados?"</p>
+            <p><strong>Como atender:</strong></p>
+            <ol>
+                <li>Verificar no ROPA e registros</li>
+                <li>Informar:
+                    <ul>
+                        <li>Empresa de segurança (manutenção)</li>
+                        <li>Autoridades (se houve ofício)</li>
+                        <li>Advogado (se em processo)</li>
+                        <li>Outros (conforme o caso)</li>
+                    </ul>
+                </li>
+                <li>Especificar data, motivo e base legal</li>
+            </ol>
+        </div>
+
+        <h2>5. PRAZOS E CUSTOS</h2>
+
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Detalhamento</th>
+            </tr>
+            <tr>
+                <td><strong>Prazo de atendimento</strong></td>
+                <td>Até <strong>15 dias corridos</strong> a partir do recebimento da solicitação</td>
+            </tr>
+            <tr>
+                <td><strong>Prorrogação</strong></td>
+                <td>Pode prorrogar por mais 15 dias SE comunicar ao titular o motivo</td>
+            </tr>
+            <tr>
+                <td><strong>Custo (1ª solicitação)</strong></td>
+                <td><strong>GRATUITO</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Custo (solicitações repetidas)</strong></td>
+                <td>Pode cobrar custo administrativo razoável (se houver justificativa)</td>
+            </tr>
+        </table>
+
+        <h2>6. CANAIS DE RECEBIMENTO DE SOLICITAÇÕES</h2>
+
+        <div style="background: #f0fdf4; padding: 20px; border-left: 5px solid #10b981; margin: 20px 0;">
+            <h3 style="margin-top: 0; color: #065f46;">📞 Canais Disponíveis:</h3>
+            <ul style="line-height: 2;">
+                <li><strong>E-mail:</strong> <span class="campo-editar">[dpo@condominio.com.br]</span></li>
+                <li><strong>Formulário:</strong> Disponível na portaria (Documento 06_Formulario_Solicitacao_Acesso)</li>
+                <li><strong>Presencial:</strong> Na administração do condomínio (protocolar)</li>
+                <li><strong>Telefone:</strong> <span class="campo-editar">[(XX) XXXXX-XXXX]</span> (apenas para orientação, solicitação deve ser por escrito)</li>
+            </ul>
+        </div>
+
+        <h2>7. REGISTRO DE SOLICITAÇÕES</h2>
+
+        <p><strong>⚠️ OBRIGATÓRIO:</strong> Todas as solicitações devem ser registradas em planilha de controle.</p>
+        <p>Use o documento: <strong>"12_Planilha_Controle_Solicitacoes.xlsx"</strong></p>
+
+        <p><strong>Informações a registrar:</strong></p>
+        <ul>
+            <li>Número do protocolo</li>
+            <li>Data de recebimento</li>
+            <li>Nome do solicitante</li>
+            <li>Tipo de direito exercido</li>
+            <li>Resumo da solicitação</li>
+            <li>Data de atendimento</li>
+            <li>Como foi atendido (fornecido dados, justificado recusa, etc.)</li>
+            <li>Responsável pelo atendimento</li>
+        </ul>
+
+        <h2>8. MODELOS DE RESPOSTA</h2>
+
+        <h3>📧 Modelo 1: Confirmação de Recebimento</h3>
+        <div style="background: #f8fafc; padding: 20px; border: 1px solid #ddd; border-radius: 5px; margin: 15px 0;">
+            <p><strong>Assunto:</strong> Protocolo [NÚMERO] - Solicitação LGPD</p>
+            <p>Prezado(a) <span class="campo-editar">[Nome]</span>,</p>
+            <p>Confirmamos o recebimento de sua solicitação referente ao exercício de direitos previstos na Lei Geral de Proteção de Dados (LGPD).</p>
+            <p><strong>Protocolo:</strong> [NÚMERO]<br>
+            <strong>Data:</strong> [DD/MM/AAAA]<br>
+            <strong>Tipo:</strong> [Acesso a dados / Correção / Exclusão / etc.]</p>
+            <p>Sua solicitação será analisada e atendida em até 15 dias corridos.</p>
+            <p>Atenciosamente,<br>
+            [Nome do DPO]<br>
+            Encarregado de Dados<br>
+            [Condomínio]</p>
+        </div>
+
+        <h3>📧 Modelo 2: Fornecimento de Acesso (Câmeras)</h3>
+        <div style="background: #f8fafc; padding: 20px; border: 1px solid #ddd; border-radius: 5px; margin: 15px 0;">
+            <p><strong>Assunto:</strong> Atendimento ao Protocolo [NÚMERO] - Acesso a Dados</p>
+            <p>Prezado(a) <span class="campo-editar">[Nome]</span>,</p>
+            <p>Em atendimento à sua solicitação (Protocolo [NÚMERO]), informamos que localizamos as imagens conforme período solicitado:</p>
+            <p><strong>Data/Hora:</strong> [DD/MM/AAAA às HH:MM]<br>
+            <strong>Local:</strong> [Garagem / Elevador / etc.]<br>
+            <strong>Formato:</strong> Arquivo MP4 (anexo)</p>
+            <p><strong>Observação:</strong> Imagens de terceiros foram desfocadas para proteção de privacidade, conforme LGPD.</p>
+            <p>Este atendimento é gratuito conforme Art. 18 da LGPD.</p>
+            <p>Atenciosamente,<br>
+            [Nome do DPO]<br>
+            Encarregado de Dados</p>
+        </div>
+
+        <h3>📧 Modelo 3: Justificativa de Recusa</h3>
+        <div style="background: #f8fafc; padding: 20px; border: 1px solid #ddd; border-radius: 5px; margin: 15px 0;">
+            <p><strong>Assunto:</strong> Protocolo [NÚMERO] - Impossibilidade de Atendimento</p>
+            <p>Prezado(a) <span class="campo-editar">[Nome]</span>,</p>
+            <p>Em atendimento à sua solicitação (Protocolo [NÚMERO]), informamos que não foi possível atendê-la pelos seguintes motivos:</p>
+            <p><strong>Motivo:</strong> [Ex: As imagens solicitadas referem-se a período além do prazo de armazenamento (30 dias) e já foram excluídas automaticamente conforme política do condomínio]</p>
+            <p><strong>Base Legal:</strong> Art. 16 da LGPD (princípio da necessidade - dados mantidos apenas pelo tempo necessário)</p>
+            <p>Você tem o direito de reclamar junto à Autoridade Nacional de Proteção de Dados (ANPD): www.gov.br/anpd</p>
+            <p>Permanecemos à disposição para esclarecimentos.</p>
+            <p>Atenciosamente,<br>
+            [Nome do DPO]<br>
+            Encarregado de Dados</p>
+        </div>
+
+        <h2>9. RESPONSÁVEL PELA EXECUÇÃO DESTE PROCEDIMENTO</h2>
+        <div style="background: #eff6ff; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <p><strong>DPO/Encarregado:</strong> <span class="campo-editar">[Nome]</span></p>
+            <p><strong>Cargo:</strong> <span class="campo-editar">[Síndico / Conselheiro / DPO Externo]</span></p>
+            <p><strong>Apoio:</strong> Administração do condomínio e empresa de segurança (quando necessário)</p>
+        </div>
+
+        <h2>10. REVISÃO DESTE PROCEDIMENTO</h2>
+        <p>Este procedimento deve ser revisado:</p>
+        <ul>
+            <li>✅ Anualmente</li>
+            <li>✅ Sempre que houver mudança na legislação</li>
+            <li>✅ Após incidentes ou reclamações</li>
+        </ul>
+
+        <div style="margin-top: 50px; padding-top: 30px; border-top: 2px solid #ddd; text-align: center;">
+            <p><strong>Aprovado por:</strong></p>
+            <p><span class="campo-editar">[Nome do Síndico]</span></p>
+            <p>Síndico</p>
+            <p>_______________________________________</p>
+            <p>Assinatura</p>
+            <p><span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+
+        <div style="margin-top: 30px; background: #f8fafc; padding: 15px; border-radius: 5px; text-align: center; font-size: 0.85em;">
+            <p><strong>Documento elaborado em conformidade com o Art. 18 da Lei 13.709/2018 (LGPD)</strong></p>
+            <p>Versão 1.0 | <span class="campo-editar">[DD/MM/AAAA]</span></p>
+        </div>
+    </div>
+</body>
+</html>

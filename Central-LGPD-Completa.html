@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central LGPD para Condomínios - Guia Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #1e40af 50%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #93c5fd;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #475569;
+        }
+
+        .nav-tab:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+
+        .btn-download:hover {
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .document-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .document-icon {
+            font-size: 3em;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .document-info {
+            flex: 1;
+        }
+
+        .document-info h3 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .document-info p {
+            color: #64748b;
+            font-size: 0.95em;
+        }
+
+        .roteiro {
+            background: #f0fdf4;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #10b981;
+            margin: 20px 0;
+        }
+
+        .roteiro h3 {
+            color: #065f46;
+            margin-bottom: 15px;
+        }
+
+        .roteiro-semana {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #10b981;
+        }
+
+        .roteiro-semana h4 {
+            color: #059669;
+            margin-bottom: 10px;
+        }
+
+        .roteiro-semana ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .roteiro-semana li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .roteiro-semana li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-size: 1.2em;
+        }
+
+        .alerta {
+            background: #fef2f2;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ef4444;
+            margin: 20px 0;
+        }
+
+        .alerta h3 {
+            color: #991b1b;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3b82f6;
+            margin: 20px 0;
+        }
+
+        .video-intro {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .video-intro h2 {
+            margin-bottom: 20px;
+        }
+
+        .checklist-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8fafc;
+            border-left: 4px solid #10b981;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: #f0fdf4;
+            transform: translateX(5px);
+        }
+
+        .checklist-item.checked {
+            background: #d1fae5;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            width: 0%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: #1e40af;
+            margin: 30px 0 15px 0;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #2563eb;
+            margin: 20px 0 10px 0;
+        }
+
+        @media print {
+            body { background: white; }
+            .nav-tabs, .btn-download { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2em; }
+            .nav-tab { min-width: 100%; }
+            .document-card { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📹 Central LGPD para Condomínios</h1>
+            <p>Guia Completo e Prático para Conformidade com a Lei Geral de Proteção de Dados</p>
+            <p style="font-size: 0.9em; margin-top: 10px; color: #cbd5e1;">
+                ✅ Tudo que você precisa em um só lugar | 📥 Documentos prontos para download
+            </p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('inicio')">🏠 Início</button>
+            <button class="nav-tab" onclick="showTab('roteiro')">📅 Roteiro 8 Semanas</button>
+            <button class="nav-tab" onclick="showTab('guia')">📖 Guia Completo</button>
+            <button class="nav-tab" onclick="showTab('documentos')">📄 Documentos</button>
+            <button class="nav-tab" onclick="showTab('checklist')">✅ Checklist</button>
+        </div>
+
+        <!-- Tab: Início -->
+        <div id="inicio" class="tab-content active">
+            <div class="video-intro">
+                <h2>👋 Bem-vindo, Síndico!</h2>
+                <p style="font-size: 1.2em; margin: 20px 0;">
+                    Esta página contém <strong>TUDO</strong> que você precisa para adequar seu condomínio à LGPD
+                    em relação às câmeras de segurança.
+                </p>
+                <p style="font-size: 1.1em;">
+                    ✅ Não precisa contratar consultoria cara<br>
+                    ✅ Não precisa ser especialista<br>
+                    ✅ Tudo explicado de forma simples<br>
+                    ✅ Documentos prontos para usar
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>🎯 O que você vai encontrar aqui:</h2>
+                <div class="document-card">
+                    <div class="document-icon">📅</div>
+                    <div class="document-info">
+                        <h3>1. Roteiro de 8 Semanas</h3>
+                        <p>Passo a passo completo do que fazer, semana por semana, para ficar 100% conforme à LGPD</p>
+                    </div>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">📖</div>
+                    <div class="document-info">
+                        <h3>2. Guia Completo Interativo</h3>
+                        <p>Explicações claras sobre: onde pode filmar, cenários práticos, direitos dos moradores, como responder a incidentes</p>
+                    </div>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">📄</div>
+                    <div class="document-info">
+                        <h3>3. 10 Documentos Prontos</h3>
+                        <p>Política de Privacidade, Atas, Formulários, Termos, Contratos - tudo pronto! Só baixar, preencher e usar</p>
+                    </div>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">✅</div>
+                    <div class="document-info">
+                        <h3>4. Checklist Interativo</h3>
+                        <p>Marque o que já fez e acompanhe seu progresso em tempo real</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🚀 Por onde começar?</h2>
+                <ol style="font-size: 1.1em; line-height: 2;">
+                    <li><strong>Clique na aba "📅 Roteiro 8 Semanas"</strong> para ver o plano completo</li>
+                    <li><strong>Leia a aba "📖 Guia Completo"</strong> para entender a LGPD</li>
+                    <li><strong>Baixe os documentos</strong> na aba "📄 Documentos"</li>
+                    <li><strong>Use o Checklist</strong> para acompanhar seu progresso</li>
+                </ol>
+            </div>
+
+            <div class="alerta">
+                <h3>⚠️ Por que isso é importante?</h3>
+                <p><strong>Imagens de câmeras são dados pessoais!</strong> A LGPD (Lei 13.709/2018) obriga todos os condomínios a:</p>
+                <ul style="margin-top: 10px; line-height: 1.8;">
+                    <li>✓ Ter aprovação em assembleia</li>
+                    <li>✓ Avisar moradores com placas</li>
+                    <li>✓ Proteger as gravações</li>
+                    <li>✓ Atender direitos dos moradores</li>
+                    <li>✓ Ter documentação adequada</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Se não fizer:</strong> Multa de até R$ 50 milhões + processos de moradores + síndico responde pessoalmente</p>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Quanto custa implementar?</h3>
+                <p>De <strong>R$ 200 a R$ 2.000</strong> (apenas materiais - placas, ajustes técnicos)</p>
+                <p style="margin-top: 10px;"><strong>Você economiza R$ 5.000 a R$ 15.000</strong> que gastaria em consultoria!</p>
+                <p style="margin-top: 10px; font-weight: bold;">Esta central é GRATUITA e tem tudo que você precisa!</p>
+            </div>
+        </div>
+
+        <!-- Tab: Roteiro -->
+        <div id="roteiro" class="tab-content">
+            <div class="card">
+                <h1 style="text-align: center; color: #1e40af; margin-bottom: 30px;">📅 Roteiro de 8 Semanas para Conformidade LGPD</h1>
+
+                <div class="info-box">
+                    <p style="font-size: 1.1em;"><strong>Siga este roteiro semana por semana.</strong> Em 8 semanas seu condomínio estará 100% conforme à LGPD!</p>
+                </div>
+
+                <div class="roteiro">
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 1: Conhecimento e Diagnóstico</h4>
+                        <ul>
+                            <li>Leia o Guia Completo (aba "📖 Guia Completo")</li>
+                            <li>Assista/leia com atenção todas as explicações</li>
+                            <li>Liste TODAS as câmeras instaladas no condomínio</li>
+                            <li>Anote os locais filmados</li>
+                            <li>Verifique se alguma câmera filma área privativa (porta de apartamento, janelas)</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Você saberá exatamente a situação atual das câmeras</p>
+                    </div>
+
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 2: Baixar e Personalizar Documentos</h4>
+                        <ul>
+                            <li>Vá na aba "📄 Documentos"</li>
+                            <li>Baixe os 4 documentos obrigatórios (1 ao 4)</li>
+                            <li>Abra cada um no navegador</li>
+                            <li>Substitua os campos em amarelo [COMO ESTE] com dados reais do condomínio</li>
+                            <li>Salve/Imprima 2 cópias de cada</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Documentação obrigatória personalizada e pronta</p>
+                    </div>
+
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 3: Preparar Assembleia</h4>
+                        <ul>
+                            <li>Baixe o documento 5 (Modelo de Ata de Assembleia)</li>
+                            <li>Personalize com dados do condomínio</li>
+                            <li>Convoque assembleia (edital com 10 dias de antecedência mínimo)</li>
+                            <li>Inclua na pauta: aprovação das câmeras e adequação LGPD</li>
+                            <li>Prepare uma apresentação simples (pode usar este guia como base)</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Assembleia convocada e materiais prontos</p>
+                    </div>
+
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 4: Realizar Assembleia</h4>
+                        <ul>
+                            <li>Realize a assembleia</li>
+                            <li>Apresente a proposta de adequação LGPD</li>
+                            <li>Vote e aprove: locais das câmeras, prazo de guarda (30 dias), nomeação de DPO</li>
+                            <li>Lave a ata e colha assinaturas</li>
+                            <li>Arquive a ata aprovada</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Aprovação oficial registrada em ata</p>
+                    </div>
+
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 5: Placas e Transparência</h4>
+                        <ul>
+                            <li>Baixe o documento 9 (Modelos de Placas)</li>
+                            <li>Escolha 1 ou mais modelos</li>
+                            <li>Personalize com dados do condomínio e DPO</li>
+                            <li>Imprima e plastifique OU mande fazer em gráfica (R$ 40-70 cada)</li>
+                            <li>Instale placas em TODAS as áreas monitoradas</li>
+                            <li>Afixe a Política de Privacidade no quadro de avisos</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Transparência e sinalização adequada</p>
+                    </div>
+
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 6: Funcionários e Fornecedores</h4>
+                        <ul>
+                            <li>Baixe o documento 7 (Termo de Confidencialidade)</li>
+                            <li>Imprima 1 cópia por funcionário (porteiros, zelador, limpeza)</li>
+                            <li>Reúna funcionários e explique a LGPD (10-15 minutos)</li>
+                            <li>Colete assinaturas de todos</li>
+                            <li>Revise contrato com empresa de segurança (use documento 8)</li>
+                            <li>Se necessário, faça aditivo contratual</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Funcionários e fornecedores cientes e comprometidos</p>
+                    </div>
+
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 7: Comunicação aos Moradores</h4>
+                        <ul>
+                            <li>Baixe o documento 10 (Comunicado aos Moradores)</li>
+                            <li>Personalize com dados do condomínio</li>
+                            <li>Envie por e-mail para TODOS os moradores</li>
+                            <li>Imprima e coloque nas caixas de correio/portas</li>
+                            <li>Afixe cópia no quadro de avisos</li>
+                            <li>Configure e-mail do DPO para receber solicitações</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Moradores informados e canal de atendimento ativo</p>
+                    </div>
+
+                    <div class="roteiro-semana">
+                        <h4>🗓️ SEMANA 8: Revisão Final e Checklist</h4>
+                        <ul>
+                            <li>Vá na aba "✅ Checklist"</li>
+                            <li>Marque tudo que já foi feito</li>
+                            <li>Verifique se chegou a 100%</li>
+                            <li>Teste: peça a um morador para simular solicitação de acesso</li>
+                            <li>Organize pasta física + backup digital com TODA documentação</li>
+                            <li>Tire fotos das placas instaladas (evidência)</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>✅ Resultado:</strong> Condomínio 100% conforme à LGPD!</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 40px 0;">
+                    <button class="btn-download" onclick="showTab('checklist')">
+                        ✅ Ir para o Checklist Interativo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Guia (incluindo o conteúdo expandido) -->
+        <div id="guia" class="tab-content">
+            <div class="card">
+                <h1 style="text-align: center; color: #1e40af; margin-bottom: 20px;">📖 Guia Completo LGPD</h1>
+                <p style="text-align: center; font-size: 1.1em; margin-bottom: 40px;">
+                    Tudo explicado de forma simples: onde filmar, cenários práticos, direitos e muito mais!
+                </p>
+
+                <div class="info-box">
+                    <h3>📌 Este guia está dividido em seções. Role a página para ler tudo!</h3>
+                </div>
+
+                <iframe src="lgpd-condominios-completo.html" style="width: 100%; min-height: 800px; border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);"></iframe>
+
+                <div style="text-align: center; margin: 30px 0;">
+                    <a href="lgpd-condominios-completo.html" target="_blank" class="btn-download btn-primary">
+                        🔗 Abrir Guia em Nova Aba
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Documentos -->
+        <div id="documentos" class="tab-content">
+            <div class="card">
+                <h1 style="text-align: center; color: #1e40af; margin-bottom: 30px;">📄 Documentos Prontos para Download</h1>
+
+                <div class="info-box">
+                    <h3>📥 Como usar:</h3>
+                    <ol style="line-height: 2;">
+                        <li>Clique no botão "Baixar" do documento desejado</li>
+                        <li>O arquivo será baixado para seu computador</li>
+                        <li>Abra o arquivo no navegador (Chrome, Firefox, Edge)</li>
+                        <li>Substitua os campos em amarelo [COMO ESTE] com dados reais</li>
+                        <li>Salve (Ctrl+S) ou Imprima (Ctrl+P)</li>
+                    </ol>
+                </div>
+
+                <h2>📋 Documentos Obrigatórios (4)</h2>
+
+                <div class="document-card">
+                    <div class="document-icon">📜</div>
+                    <div class="document-info">
+                        <h3>1. Política de Privacidade do Condomínio</h3>
+                        <p>Documento que explica como o condomínio trata dados pessoais. <strong>Obrigatório pela LGPD.</strong> Deve ser afixado no quadro de avisos.</p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('01_Politica_Privacidade_Condominio.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">📊</div>
+                    <div class="document-info">
+                        <h3>2. ROPA - Registro de Operações de Tratamento</h3>
+                        <p>Planilha que documenta TODAS as operações de tratamento de dados. <strong>Obrigatório pelo Art. 37 da LGPD.</strong></p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('02_ROPA_Registro_Operacoes.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">⚖️</div>
+                    <div class="document-info">
+                        <h3>3. Procedimento de Atendimento aos Direitos dos Titulares</h3>
+                        <p>Passo a passo de como atender solicitações de moradores (acesso, correção, exclusão de dados). <strong>Essencial para conformidade.</strong></p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('03_Procedimento_Direitos_Titulares.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">🚨</div>
+                    <div class="document-info">
+                        <h3>4. Plano de Resposta a Incidentes de Segurança</h3>
+                        <p>O que fazer em caso de vazamento ou acesso não autorizado. Inclui notificação à ANPD em 72h. <strong>Obrigatório pelo Art. 48 LGPD.</strong></p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('04_Plano_Resposta_Incidentes.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <h2 style="margin-top: 40px;">📝 Modelos Práticos (6)</h2>
+
+                <div class="document-card">
+                    <div class="document-icon">📝</div>
+                    <div class="document-info">
+                        <h3>5. Modelo de Ata de Assembleia</h3>
+                        <p>Ata pronta para aprovar as câmeras, nomeação de DPO e adequação LGPD. Personalize e use na assembleia.</p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('05_Modelo_Ata_Assembleia.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">📋</div>
+                    <div class="document-info">
+                        <h3>6. Formulário de Solicitação de Acesso a Dados</h3>
+                        <p>Formulário para moradores solicitarem acesso às próprias imagens. Deixe disponível na portaria.</p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('06_Formulario_Solicitacao_Acesso.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">🔒</div>
+                    <div class="document-info">
+                        <h3>7. Termo de Confidencialidade para Funcionários</h3>
+                        <p>Termo que porteiros, zeladores e outros funcionários devem assinar. Protege o condomínio de vazamentos.</p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('07_Termo_Confidencialidade_Funcionarios.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">📑</div>
+                    <div class="document-info">
+                        <h3>8. Cláusulas LGPD para Contrato com Empresa de Segurança</h3>
+                        <p>Cláusulas obrigatórias para contratos com fornecedores que acessam dados. Essencial para proteção do condomínio.</p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('08_Contrato_Empresa_Seguranca_LGPD.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">⚠️</div>
+                    <div class="document-info">
+                        <h3>9. Modelos de Placas de Aviso (5 modelos diferentes!)</h3>
+                        <p>Placas para afixar nas áreas monitoradas. <strong>Obrigatório pela LGPD.</strong> Escolha o modelo, imprima e instale.</p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('09_Modelos_Placas_Aviso.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div class="document-card">
+                    <div class="document-icon">📢</div>
+                    <div class="document-info">
+                        <h3>10. Comunicado aos Moradores sobre LGPD</h3>
+                        <p>Carta/comunicado explicando a adequação LGPD para os moradores. Envie por e-mail e afixe no quadro.</p>
+                    </div>
+                    <button class="btn-download" onclick="baixarArquivo('10_Comunicado_Moradores.html')">
+                        📥 Baixar
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn-download btn-primary" onclick="baixarTodos()">
+                        📦 Baixar TODOS os Documentos (ZIP)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab: Checklist -->
+        <div id="checklist" class="tab-content">
+            <div class="card">
+                <h1 style="text-align: center; color: #1e40af; margin-bottom: 30px;">✅ Checklist Interativo de Conformidade LGPD</h1>
+
+                <div class="info-box">
+                    <h3>Como usar este checklist:</h3>
+                    <p>Clique em cada item conforme for completando. Seu progresso será salvo automaticamente!</p>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0%</div>
+                </div>
+
+                <div class="checklist-container">
+                    <h2>📚 1. Conhecimento</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Li o guia completo sobre LGPD</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Entendo onde posso e não posso filmar</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Fiz diagnóstico das câmeras instaladas</div>
+
+                    <h2>📄 2. Documentação</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Baixei e personalizei a Política de Privacidade</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Baixei e personalizei o ROPA</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Baixei e personalizei o Procedimento de Atendimento</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Baixei e personalizei o Plano de Incidentes</div>
+
+                    <h2>🏛️ 3. Assembleia</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Convoquei assembleia (edital com 10 dias)</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Realizei assembleia e apresentei proposta</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Aprovação registrada em ata</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">DPO nomeado oficialmente</div>
+
+                    <h2>⚠️ 4. Transparência</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Placas impressas e instaladas em TODAS áreas filmadas</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Política de Privacidade afixada no quadro de avisos</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Comunicado enviado a TODOS os moradores</div>
+
+                    <h2>👷 5. Funcionários</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Funcionários treinados sobre LGPD</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Termos de Confidencialidade assinados por todos</div>
+
+                    <h2>🔒 6. Segurança Técnica</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Senhas individuais criadas (não há senha compartilhada)</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Log de acesso ativado</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Exclusão automática configurada (30-60 dias)</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Equipamentos em local seguro e trancado</div>
+
+                    <h2>📞 7. Atendimento</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">E-mail do DPO criado e funcionando</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Formulário de solicitação disponível na portaria</div>
+
+                    <h2>🤝 8. Fornecedores</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Contrato com empresa de segurança revisado (cláusulas LGPD)</div>
+
+                    <h2>📂 9. Arquivamento</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Pasta física com todos documentos organizados</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Backup digital criado (nuvem/HD externo)</div>
+
+                    <h2>✅ 10. Teste Final</h2>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Simulei solicitação de acesso (teste)</div>
+                    <div class="checklist-item" onclick="toggleCheck(this)">Tirei fotos das placas instaladas (evidência)</div>
+                </div>
+
+                <div id="congratsMessage" style="display: none; text-align: center; margin: 40px 0; padding: 40px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border-radius: 15px;">
+                    <h2 style="color: white; font-size: 2.5em; margin-bottom: 20px;">🎉 PARABÉNS!</h2>
+                    <p style="font-size: 1.3em;">Seu condomínio está 100% conforme à LGPD!</p>
+                    <p style="font-size: 1.1em; margin-top: 15px;">Você protegeu o condomínio de multas e processos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegação entre abas
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Checklist interativo
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            saveChecklist();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const items = document.querySelectorAll('.checklist-item');
+            const checked = document.querySelectorAll('.checklist-item.checked');
+            const percentage = Math.round((checked.length / items.length) * 100);
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+
+            if (percentage === 100) {
+                document.getElementById('congratsMessage').style.display = 'block';
+            } else {
+                document.getElementById('congratsMessage').style.display = 'none';
+            }
+        }
+
+        function saveChecklist() {
+            const items = document.querySelectorAll('.checklist-item');
+            const state = [];
+            items.forEach((item, index) => {
+                state.push(item.classList.contains('checked'));
+            });
+            localStorage.setItem('lgpdChecklist', JSON.stringify(state));
+        }
+
+        function loadChecklist() {
+            const saved = localStorage.getItem('lgpdChecklist');
+            if (saved) {
+                const state = JSON.parse(saved);
+                const items = document.querySelectorAll('.checklist-item');
+                items.forEach((item, index) => {
+                    if (state[index]) {
+                        item.classList.add('checked');
+                    }
+                });
+                updateProgress();
+            }
+        }
+
+        // Baixar arquivos
+        function baixarArquivo(nomeArquivo) {
+            const a = document.createElement('a');
+            a.href = nomeArquivo;
+            a.download = nomeArquivo;
+            a.click();
+        }
+
+        function baixarTodos() {
+            alert('📦 Baixando todos os documentos...\n\nPor limitações técnicas, os arquivos serão baixados um por vez.\n\nClique em "Baixar" em cada documento individualmente.');
+        }
+
+        // Carregar checklist salvo ao iniciar
+        window.addEventListener('load', () => {
+            loadChecklist();
+        });
+    </script>
+</body>
+</html>
