@@ -15,10 +15,67 @@
         .icone-camera { font-size: 4em; color: #1e40af; }
         .campo-editar { background: #fef3c7; padding: 2px 8px; border-radius: 3px; font-weight: bold; color: #92400e; }
         .medidas { background: #f8fafc; padding: 15px; border-radius: 5px; margin: 10px 0; text-align: center; font-size: 0.9em; color: #64748b; }
-        @media print { body { background: white; } .info, .medidas, h1 { display: none; } .placa { page-break-after: always; border: 2px solid #000; } }
+        .action-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-download {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 14px;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        }
+        .btn-print {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-print:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        @media print { body { background: white; } .info, .medidas, h1, .action-bar { display: none; } .placa { page-break-after: always; border: 2px solid #000; } }
     </style>
 </head>
 <body>
+    <div class="action-bar">
+        <a href="docs/09_Modelos_Placas_Aviso.docx" download class="btn-download">
+            📥 Baixar DOCX
+        </a>
+        <button onclick="window.print()" class="btn-print">
+            🖨️ Imprimir
+        </button>
+    </div>
     <div class="container">
         <h1>📹 MODELOS DE PLACAS DE AVISO PARA CÂMERAS DE SEGURANÇA</h1>
 
